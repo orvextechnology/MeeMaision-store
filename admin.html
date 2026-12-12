@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>MEEMAISION Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;color:#222;font-family:Arial,sans-serif}
+header{background:#111;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header strong{color:#e3bd68;font-size:21px}
+button{cursor:pointer;border:0;border-radius:5px;padding:12px 16px;font-weight:bold}
+.logout{background:#d6ad55;color:#111}
+main{max-width:1100px;margin:30px auto;padding:0 15px}
+.panel{background:white;padding:22px;border-radius:8px;margin-bottom:22px;box-shadow:0 2px 10px #0000000b}
+h2{margin-top:0}
+input,textarea,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:5px;margin:7px 0 15px;font-size:15px}
+textarea{min-height:90px}
+label{font-size:13px;font-weight:bold}
+.gold{background:#d6ad55;color:#111}
+.dark{background:#111;color:white}
+.danger{background:#b42318;color:white}
+.status{padding:12px;background:#f5f5f5;border-radius:5px;margin-bottom:15px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.product{border:1px solid #eee;border-radius:7px;padding:13px}
+.product img{width:100%;height:150px;object-fit:cover;background:#eee}
+.product h3{font-size:16px}
+.product button{margin:4px 3px 0 0}
+.hidden{display:none}
+.small{font-size:13px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<strong>MEEMAISION ADMIN</strong>
+<button class="logout" id="logoutBtn">LOG OUT</button>
+</header>
+
+<main>
+<div class="panel" id="loginPanel">
+<h2>Admin Login</h2>
+<p class="small">Sign in using your MEEMAISION administrator account.</p>
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Admin email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
+<button class="gold" id="loginBtn">SIGN IN</button>
+<div class="status" id="loginMessage">Please sign in to continue.</div>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="panel">
+<h2>Dashboard</h2>
+<p id="welcome">Welcome to MEEMAISION.</p>
+<div class="status" id="adminMessage">Checking administrator access...</div>
+</div>
+
+<div class="panel">
+<h2>Add Category</h2>
+<label>Category Name</label>
+<input id="categoryName" placeholder="Example: Electronics">
+<button class="gold" id="addCategoryBtn">ADD CATEGORY</button>
+<div id="categoryMessage" class="small"></div>
+</div>
+
+<div class="panel">
+<h2>Add Product</h2>
+<form id="productForm">
+<label>Product Name</label>
+<input id="productName" required placeholder="Enter product name">
+
+<label>Category</label>
+<select id="productCategory" required>
+<option value="">Select category</option>
+</select>
+
+<label>Description</label>
+<textarea id="productDescription" placeholder="Describe your product"></textarea>
+
+<div class="grid">
+<div>
+<label>Price (₦)</label>
+<input id="productPrice" type="number" min="0" step="0.01" required>
+</div>
+<div>
+<label>Old Price (₦) — Optional</label>
+<input id="productOldPrice" type="number" min="0" step="0.01">
+</div>
+<div>
+<label>Stock Quantity</label>
+<input id="productStock" type="number" min="0" required value="1">
+</div>
+</div>
+
+<label>Product Image</label>
+<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+
+<label>
+<input id="featured" type="checkbox" style="width:auto;margin:0 6px 0 0">
+Featured Product
+</label>
+<br><br>
+<button class="gold" type="submit" id="saveProductBtn">ADD PRODUCT</button>
+<div id="productMessage" class="small"></div>
+</form>
+</div>
+
+<div class="panel">
+<h2>Manage Products</h2>
+<div id="productsList" class="grid">Loading products...</div>
+</div>
+
+<div class="panel">
+<h2>Store Categories</h2>
+<div id="categoriesList">Loading categories...</div>
+</div>
+
+<div class="panel">
+<h2>Customer Orders</h2>
+<p class="small">Orders will appear here as customers place them.</p>
+<div id="ordersList">Loading orders...</div>
+</div>
+
+</div>
+</main>
+
+<script>
+const SUPABASE_URL="https://xqpcuntxdrehmyngxcul.supabase.co";
+const SUPABASE_KEY="sb_publishable_KTRliThl_Gv3VC_W_bdjsQ_GOCkO-km";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let currentProducts=[];
+let currentCategories=[];
+
+function message(id,text){
+$(id).textContent=text;
+}
+
+function slugify(value){
+return value.toLowerCase().trim()
+.replace(/[^a-z0-9]+/g,"-")
+.replace(/^-|-$/g,"")+"-"+Date.now().toString().slice(-5);
+}
+
+async function checkAdmin(){
+const {data:{session}}=await db.auth.getSession();
+
+if(!session){
+showLogin();
+return;
+}
+
+currentUser=session.user;
+
+const {data:profile,error}=await db.from("profiles")
+.select("full_name,role")
+.eq("id",currentUser.id)
+.maybeSingle();
+
+if(error || !profile || profile.role!=="admin"){
+message("loginMessage","This account does not have administrator access.");
+await db.auth.signOut();
+showLogin();
+return;
+}
+
+$("loginPanel").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+$("welcome").textContent="Welcome, "+(profile.full_name||currentUser.email);
+message("adminMessage","Administrator access verified.");
+await loadAll();
+}
+
+function showLogin(){
+$("loginPanel").classList.remove("hidden");
+$("dashboard").classList.add("hidden");
+}
+
+$("loginBtn").onclick=async()=>{
+message("loginMessage","Signing in...");
+const {error}=await db.auth.signInWithPassword({
+email:$("email").value.trim(),
+password:$("password").value
+});
+if(error){
+message("loginMessage",error.message);
+return;
+}
+await checkAdmin();
+};
+
+$("logoutBtn").onclick=async()=>{
+await db.auth.signOut();
+showLogin();
+message("loginMessage","You have signed out.");
+};
+
+async function loadAll(){
+await Promise.all([loadCategories(),loadProducts(),loadOrders()]);
+}
+
+async function loadCategories(){
+const {data,error}=await db.from("categories")
+.select("id,name,active")
+.order("name");
+
+if(error){
+message("adminMessage","Category loading failed: "+error.message);
+return;
+}
+
+currentCategories=data||[];
+const select=$("productCategory");
+select.innerHTML='<option value="">Select category</option>';
+
+currentCategories.filter(c=>c.active).forEach(c=>{
+const option=document.createElement("option");
+option.value=c.id;
+option.textContent=c.name;
+select.appendChild(option);
+});
+
+const box=$("categoriesList");
+box.innerHTML="";
+
+if(!currentCategories.length){
+box.textContent="No categories created yet.";
+return;
+}
+
+currentCategories.forEach(c=>{
+const row=document.createElement("div");
+row.className="status";
+row.textContent=c.name+" — "+(c.active?"Active":"Inactive");
+box.appendChild(row);
+});
+}
+
+$("addCategoryBtn").onclick=async()=>{
+const name=$("categoryName").value.trim();
+if(!name)return message("categoryMessage","Enter a category name.");
+
+message("categoryMessage","Saving category...");
+
+const {error}=await db.from("categories").insert({
+name,
+slug:slugify(name),
+active:true
+});
+
+if(error){
+message("categoryMessage",error.message);
+return;
+}
+
+$("categoryName").value="";
+message("categoryMessage","Category added successfully.");
+await loadCategories();
+};
+
+async function loadProducts(){
+const {data,error}=await db.from("products")
+.select("id,name,price,stock,image_url,active")
+.order("created_at",{ascending:false});
+
+if(error){
+$("productsList").textContent=error.message;
+return;
+}
+
+currentProducts=data||[];
+const box=$("productsList");
+box.innerHTML="";
+
+if(!currentProducts.length){
+box.textContent="No products added yet.";
+return;
+}
+
+currentProducts.forEach(p=>{
+const card=document.createElement("div");
+card.className="product";
+
+const img=document.createElement("img");
+img.src=p.image_url||"https://placehold.co/400x300?text=Product";
+img.alt=p.name;
+img.onerror=()=>img.src="https://placehold.co/400x300?text=Product";
+
+const name=document.createElement("h3");
+name.textContent=p.name;
+
+const details=document.createElement("p");
+details.textContent="₦"+Number(p.price).toLocaleString("en-NG")+
+" | Stock: "+p.stock+" | "+(p.active?"Active":"Hidden");
+
+const toggle=document.createElement("button");
+toggle.className="dark";
+toggle.textContent=p.active?"HIDE":"SHOW";
+toggle.onclick=()=>toggleProduct(p);
+
+const remove=document.createElement("button");
+remove.className="danger";
+remove.textContent="DELETE";
+remove.onclick=()=>deleteProduct(p);
+
+card.append(img,name,details,toggle,remove);
+box.appendChild(card);
+});
+}
+
+$("productForm").onsubmit=async event=>{
+event.preventDefault();
+const button=$("saveProductBtn");
+button.disabled=true;
+button.textContent="UPLOADING...";
+
+try{
+const file=$("productImage").files[0];
+if(!file)throw new Error("Choose a product image.");
+
+if(file.size>5*1024*1024)throw new Error("Image must be 5MB or smaller.");
+
+const allowed=["image/jpeg","image/png","image/webp"];
+if(!allowed.includes(file.type))throw new Error("Use JPG, PNG or WebP.");
+
+const safeName=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"");
+const path=currentUser.id+"/"+safeName;
+
+const {error:uploadError}=await db.storage
+.from("meemaision-products")
+.upload(path,file,{upsert:false});
+
+if(uploadError)throw uploadError;
+
+const {data:imageData}=db.storage
+.from("meemaision-products")
+.getPublicUrl(path);
+
+const price=Number($("productPrice").value);
+const oldPrice=$("productOldPrice").value?
+Number($("productOldPrice").value):null;
+
+const {error}=await db.from("products").insert({
+name:$("productName").value.trim(),
+slug:slugify($("productName").value),
+category_id:$("productCategory").value,
+description:$("productDescription").value.trim(),
+price,
+old_price:oldPrice,
+stock:Number($("productStock").value),
+image_url:imageData.publicUrl,
+active:true,
+featured:$("featured").checked
+});
+
+if(error)throw error;
+
+$("productForm").reset();
+message("productMessage","Product added successfully!");
+await loadProducts();
+
+}catch(error){
+message("productMessage","Error: "+error.message);
+}finally{
+button.disabled=false;
+button.textContent="ADD PRODUCT";
+}
+};
+
+async function toggleProduct(product){
+const {error}=await db.from("products")
+.update({active:!product.active})
+.eq("id",product.id);
+
+if(error){
+alert(error.message);
+return;
+}
+await loadProducts();
+}
+
+async function deleteProduct(product){
+if(!confirm("Delete "+product.name+" permanently?"))return;
+
+const {error}=await db.from("products")
+.delete()
+.eq("id",product.id);
+
+if(error){
+alert(error.message);
+return;
+}
+await loadProducts();
+}
+
+async function loadOrders(){
+const box=$("ordersList");
+const {data,error}=await db.from("orders")
+.select("id,order_number,customer_name,total,payment_status,order_status,created_at")
+.order("created_at",{ascending:false})
+.limit(50);
+
+if(error){
+box.textContent="Orders could not be loaded: "+error.message;
+return;
+}
+
+box.innerHTML="";
+
+if(!data.length){
+box.textContent="No customer orders yet.";
+return;
+}
+
+data.forEach(order=>{
+const row=document.createElement("div");
+row.className="status";
+row.textContent=(order.order_number||order.id)+
+" | "+(order.customer_name||"Customer")+
+" | ₦"+Number(order.total).toLocaleString("en-NG")+
+" | "+order.payment_status+" | "+order.order_status;
+box.appendChild(row);
+});
+}
+
+checkAdmin();
+</script>
+</body>
+  </html>
+  
