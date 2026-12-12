@@ -5,6 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MEEMAISION">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
 <title>MEEMAISION | Shop Everything</title>
 <style>
 :root{--black:#111;--gold:#d6ad55;--white:#fff;--grey:#f5f5f5}
@@ -14,7 +19,9 @@ header{background:#111;color:#fff;padding:17px 5%;display:flex;align-items:cente
 .logo{font-size:23px;font-weight:800;letter-spacing:1px;color:#e3bd68}
 nav{display:flex;gap:20px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:14px}
-.cart-btn{background:#d6ad55;color:#111;border:0;padding:11px 16px;border-radius:5px;font-weight:bold}
+.cart-btn{background:#d6ad55;color:#111;border:0;padding:11px 16px;border-radius:5px;font-weight:bold;cursor:pointer}
+#installBtn{background:#fff;color:#111;border:2px solid #d6ad55}
+#installBtn:disabled{opacity:.7;cursor:default}
 .hero{background:linear-gradient(120deg,#111,#29251d);color:white;padding:75px 7%;text-align:center}
 .hero small{color:#e2bd6c;letter-spacing:3px;font-weight:bold}
 .hero h1{font-size:clamp(35px,7vw,60px);margin:18px 0}
@@ -53,7 +60,13 @@ footer strong{color:#e3bd68}
 .cart-item button{border:0;background:none;color:#b00}
 .close-btn{border:0;background:none;font-size:23px}
 .checkout-note{font-size:13px;color:#777;margin-top:15px;line-height:1.5}
-@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:55px 6%}section{padding:35px 5%}#whatsappFloat{right:12px;bottom:14px;padding:12px 15px}}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{padding:55px 6%}
+ section{padding:35px 5%}
+ #whatsappFloat{right:12px;bottom:14px;padding:12px 15px}
+}
 </style>
 </head>
 <body>
@@ -66,6 +79,7 @@ footer strong{color:#e3bd68}
     <a href="#shop">Shop</a>
   </nav>
   <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+  <button id="installBtn" class="cart-btn" onclick="installApp()">INSTALL APP</button>
 </header>
 
 <main>
@@ -361,7 +375,83 @@ function closeCart() {
   document.getElementById("cartPanel").style.display = "none";
 }
 
+/* APP INSTALLATION */
+
+let deferredInstallPrompt = null;
+
+const installBtn = document.getElementById("installBtn");
+
+function checkInstalled() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+}
+
+if (checkInstalled()) {
+  installBtn.textContent = "APP INSTALLED";
+  installBtn.disabled = true;
+}
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installBtn.textContent = "INSTALL APP";
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  installBtn.textContent = "APP INSTALLED";
+  installBtn.disabled = true;
+});
+
+async function installApp() {
+  if (checkInstalled()) {
+    alert("MEEMAISION is already installed on your device.");
+    return;
+  }
+
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const result = await deferredInstallPrompt.userChoice;
+
+    if (result.outcome === "accepted") {
+      installBtn.textContent = "APP INSTALLED";
+      installBtn.disabled = true;
+    }
+
+    deferredInstallPrompt = null;
+    return;
+  }
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+  if (isIOS) {
+    alert(
+      "INSTALL MEEMAISION ON IPHONE\n\n" +
+      "1. Open this website in Safari.\n" +
+      "2. Tap the Share icon.\n" +
+      "3. Select Add to Home Screen.\n" +
+      "4. Tap Add."
+    );
+    return;
+  }
+
+  alert(
+    "INSTALL MEEMAISION\n\n" +
+    "1. Open this website in Chrome.\n" +
+    "2. Tap the three dots menu.\n" +
+    "3. Select Install app or Add to Home screen."
+  );
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .catch(error => console.error("Service worker registration failed:", error));
+  });
+}
+
 loadStore();
 </script>
 </body>
-</html>
+  </html>
+  
