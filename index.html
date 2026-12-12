@@ -2,439 +2,340 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
-  <meta name="description" content="MEEMAISION - Shop everything. Shop smarter.">
-  <title>MEEMAISION | Online Store</title>
-
-  <style>
-    :root {
-      --black: #111111;
-      --gold: #d6ad45;
-      --white: #ffffff;
-      --gray: #f5f5f5;
-      --muted: #777777;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: Arial, sans-serif;
-      color: var(--black);
-      background: var(--white);
-    }
-
-    header {
-      background: var(--black);
-      color: white;
-      padding: 17px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--gold);
-    }
-
-    nav { display: flex; gap: 22px; align-items: center; }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .cart-button {
-      background: var(--gold);
-      border: 0;
-      border-radius: 5px;
-      padding: 11px 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .hero {
-      min-height: 390px;
-      background: linear-gradient(110deg, #080808, #292318);
-      color: white;
-      display: flex;
-      align-items: center;
-      padding: 55px 8%;
-    }
-
-    .hero-content { max-width: 600px; }
-
-    .hero small {
-      color: var(--gold);
-      letter-spacing: 3px;
-      font-weight: bold;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 7vw, 65px);
-      margin: 18px 0;
-      line-height: 1.1;
-    }
-
-    .hero p {
-      color: #dddddd;
-      line-height: 1.7;
-      margin-bottom: 25px;
-    }
-
-    .gold-button {
-      display: inline-block;
-      padding: 14px 25px;
-      background: var(--gold);
-      color: #111;
-      border: none;
-      border-radius: 4px;
-      font-weight: bold;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .section {
-      padding: 55px 6%;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
-      gap: 15px;
-    }
-
-    .section-heading h2 { font-size: 27px; }
-
-    .section-heading span { color: var(--gold); }
-
-    .search-box {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #dddddd;
-      border-radius: 5px;
-      margin-bottom: 25px;
-      font-size: 15px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 15px;
-    }
-
-    .category {
-      background: var(--gray);
-      padding: 22px 12px;
-      text-align: center;
-      border-radius: 7px;
-      font-weight: bold;
-      border-bottom: 3px solid var(--gold);
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 20px;
-    }
-
-    .product {
-      background: white;
-      border: 1px solid #eeeeee;
-      border-radius: 8px;
-      overflow: hidden;
-      transition: .2s;
-    }
-
-    .product:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 5px 20px #00000012;
-    }
-
-    .product img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      background: var(--gray);
-    }
-
-    .product-info { padding: 15px; }
-
-    .product-info h3 {
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-
-    .price {
-      color: #9b741c;
-      font-size: 19px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    .add-button {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 4px;
-      background: var(--black);
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .add-button:hover { background: #a47d25; }
-
-    .empty {
-      grid-column: 1/-1;
-      color: var(--muted);
-      padding: 25px 0;
-    }
-
-    footer {
-      background: var(--black);
-      color: white;
-      padding: 35px 6%;
-      text-align: center;
-      line-height: 2;
-    }
-
-    footer strong { color: var(--gold); }
-
-    .cart-panel {
-      position: fixed;
-      inset: 0;
-      background: #0009;
-      z-index: 10;
-      display: none;
-      justify-content: flex-end;
-    }
-
-    .cart-panel.open { display: flex; }
-
-    .cart-content {
-      width: min(420px, 100%);
-      height: 100%;
-      background: white;
-      padding: 25px;
-      overflow-y: auto;
-    }
-
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 25px;
-    }
-
-    .close-cart {
-      border: none;
-      background: none;
-      font-size: 25px;
-      cursor: pointer;
-    }
-
-    .cart-item {
-      padding: 13px 0;
-      border-bottom: 1px solid #eee;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .cart-total {
-      font-size: 21px;
-      font-weight: bold;
-      margin: 25px 0;
-    }
-
-    @media(max-width:600px) {
-      header { padding: 15px 4%; }
-      nav { order: 3; width: 100%; justify-content: space-between; }
-      nav a { font-size: 12px; }
-      .hero { min-height: 340px; padding: 45px 6%; }
-      .section { padding: 40px 4%; }
-      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .product img { height: 145px; }
-      .product-info { padding: 11px; }
-      .product-info h3 { font-size: 14px; }
-      .price { font-size: 16px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>MEEMAISION | Shop Everything</title>
+<style>
+:root{--black:#111;--gold:#d6ad55;--white:#fff;--grey:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#222;background:#fff}
+header{background:#111;color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px;color:#e3bd68}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.cart-btn{background:#d6ad55;color:#111;border:0;padding:11px 16px;border-radius:5px;font-weight:bold}
+.hero{background:linear-gradient(120deg,#111,#29251d);color:white;padding:75px 7%;text-align:center}
+.hero small{color:#e2bd6c;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(35px,7vw,60px);margin:18px 0}
+.hero p{color:#ddd;line-height:1.7;max-width:550px;margin:0 auto 25px}
+.gold-btn{display:inline-block;background:#d6ad55;color:#111;padding:14px 25px;text-decoration:none;border-radius:4px;font-weight:bold}
+section{padding:45px 5%}
+.section-title{text-align:center;margin-bottom:25px}
+.section-title h2{font-size:27px;margin-bottom:8px}
+.section-title p{color:#777;font-size:14px}
+.categories{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.category{border:1px solid #ddd;padding:12px 20px;border-radius:25px;background:#fff;cursor:pointer}
+.category.active,.category:hover{background:#111;color:#e3bd68;border-color:#111}
+.search-wrap{max-width:550px;margin:0 auto 28px}
+.search-wrap input{width:100%;padding:15px;border:1px solid #ddd;border-radius:5px;font-size:15px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.product{border:1px solid #eee;border-radius:7px;overflow:hidden;background:white}
+.product img{width:100%;height:190px;object-fit:cover;background:#eee}
+.product-info{padding:15px}
+.product-info h3{font-size:16px;margin-bottom:8px}
+.product-info p{font-size:13px;color:#777;line-height:1.5;margin-bottom:10px}
+.price{font-weight:bold;color:#9b762d;font-size:18px}
+.old-price{text-decoration:line-through;color:#999;font-size:13px;margin-left:7px}
+.add-btn{width:100%;margin-top:13px;padding:12px;background:#111;color:white;border:0;border-radius:4px;cursor:pointer}
+.add-btn:disabled{background:#aaa;cursor:not-allowed}
+.message{text-align:center;color:#777;padding:35px 10px;grid-column:1/-1}
+footer{background:#111;color:#ddd;text-align:center;padding:35px 15px;line-height:2}
+footer strong{color:#e3bd68}
+#cartPanel{display:none;position:fixed;inset:0;background:#0008;z-index:10}
+.cart-box{background:white;width:min(420px,92%);margin:8vh auto;padding:22px;border-radius:8px;max-height:80vh;overflow:auto}
+.cart-head{display:flex;justify-content:space-between;margin-bottom:20px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.cart-item button{border:0;background:none;color:#b00}
+.close-btn{border:0;background:none;font-size:23px}
+.checkout-note{font-size:13px;color:#777;margin-top:15px;line-height:1.5}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}.hero{padding:55px 6%}section{padding:35px 5%}}
+</style>
 </head>
-
 <body>
 
 <header>
   <div class="logo">MEEMAISION</div>
-
   <nav>
     <a href="#home">Home</a>
     <a href="#categories">Categories</a>
-    <a href="#products">Shop</a>
+    <a href="#shop">Shop</a>
   </nav>
-
-  <button class="cart-button" onclick="openCart()">
-    Cart (<span id="cartCount">0</span>)
-  </button>
+  <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
 </header>
 
+<main>
 <section class="hero" id="home">
-  <div class="hero-content">
-    <small>WELCOME TO MEEMAISION</small>
-    <h1>Shop Everything.<br>Shop Smarter.</h1>
-    <p>Discover quality products, great value and a shopping experience designed around you.</p>
-    <a href="#products" class="gold-button">SHOP NOW</a>
-  </div>
+  <small>WELCOME TO MEEMAISION</small>
+  <h1>Shop Everything.<br>Shop Smarter.</h1>
+  <p>Discover quality products, great value and a shopping experience designed around you.</p>
+  <a href="#shop" class="gold-btn">SHOP NOW</a>
 </section>
 
-<section class="section" id="categories">
-  <div class="section-heading">
-    <h2>Shop by <span>Category</span></h2>
+<section id="categories">
+  <div class="section-title">
+    <h2>Shop by Category</h2>
+    <p>Explore our product collections</p>
   </div>
-
   <div class="categories" id="categoryList">
-    <div class="category">Electronics</div>
-    <div class="category">Fashion</div>
-    <div class="category">Home & Living</div>
-    <div class="category">Beauty</div>
-    <div class="category">Accessories</div>
-    <div class="category">More</div>
+    <button class="category active" onclick="filterCategory('all',this)">All</button>
+    <span class="message">Loading categories...</span>
   </div>
 </section>
 
-<section class="section" id="products" style="background:#fafafa">
-  <div class="section-heading">
-    <h2>Our <span>Products</span></h2>
+<section id="shop">
+  <div class="section-title">
+    <h2>Our Products</h2>
+    <p>Find something you love</p>
   </div>
-
-  <input
-    class="search-box"
-    type="search"
-    id="searchInput"
-    placeholder="Search for products..."
-    oninput="searchProducts()"
-  >
-
+  <div class="search-wrap">
+    <input id="searchInput" type="search" placeholder="Search for products..." oninput="renderProducts()">
+  </div>
   <div class="products" id="productList">
-    <p class="empty">Our products will appear here soon.</p>
+    <div class="message">Loading products...</div>
   </div>
 </section>
+</main>
 
 <footer>
-  <h2><strong>MEEMAISION</strong></h2>
-  <p>Shop everything. Shop smarter.</p>
-  <p>Quality shopping, made simple.</p>
-  <p>© <span id="year"></span> MEEMAISION. All rights reserved.</p>
+  <strong>MEEMAISION</strong><br>
+  Shop everything. Shop smarter.<br>
+  Quality shopping, made simple.<br><br>
+  © 2026 MEEMAISION. All rights reserved.
 </footer>
 
-<div class="cart-panel" id="cartPanel" onclick="closeCartOutside(event)">
-  <div class="cart-content">
-    <div class="cart-header">
-      <h2>Your Shopping Cart</h2>
-      <button class="close-cart" onclick="closeCart()">×</button>
+<div id="cartPanel" onclick="if(event.target.id==='cartPanel')closeCart()">
+  <div class="cart-box">
+    <div class="cart-head">
+      <h2>Your Cart</h2>
+      <button class="close-btn" onclick="closeCart()">×</button>
     </div>
-
-    <div id="cartItems">Your cart is empty.</div>
-    <div class="cart-total" id="cartTotal">Total: ₦0</div>
-    <button class="gold-button" style="width:100%" onclick="checkoutNotice()">
-      PROCEED TO CHECKOUT
-    </button>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal" style="margin-top:18px">Total: ₦0</h3>
+    <p class="checkout-note">Secure checkout and payment will be enabled after we complete the order and payment system.</p>
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  let cart = [];
+const SUPABASE_URL = "https://xqpcuntxdrehmyngxcul.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KTRliThl_Gv3VC_W_bdjsQ_GOCkO-km";
 
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  function addToCart(name, price) {
-    const existing = cart.find(item => item.name === name);
+let products = [];
+let categories = [];
+let selectedCategory = "all";
+let cart = JSON.parse(localStorage.getItem("meemaision_cart") || "[]");
 
-    if (existing) {
-      existing.quantity++;
-    } else {
-      cart.push({ name, price, quantity: 1 });
+const money = amount => "₦" + Number(amount || 0).toLocaleString("en-NG");
+
+async function loadStore() {
+  const productBox = document.getElementById("productList");
+
+  try {
+    const [categoryResult, productResult] = await Promise.all([
+      db.from("categories")
+        .select("id,name,active")
+        .eq("active", true)
+        .order("name"),
+      db.from("products")
+        .select("id,category_id,name,description,price,old_price,image_url,stock,featured,active")
+        .eq("active", true)
+        .order("created_at", {ascending:false})
+    ]);
+
+    if (categoryResult.error) throw categoryResult.error;
+    if (productResult.error) throw productResult.error;
+
+    categories = categoryResult.data || [];
+    products = productResult.data || [];
+
+    renderCategories();
+    renderProducts();
+    updateCartCount();
+
+  } catch (error) {
+    console.error("Store loading error:", error);
+    productBox.innerHTML =
+      '<div class="message">We could not load products right now. Please refresh the page and try again.</div>';
+    document.getElementById("categoryList").innerHTML =
+      '<div class="message">Categories could not be loaded.</div>';
+  }
+}
+
+function renderCategories() {
+  const box = document.getElementById("categoryList");
+  box.innerHTML = "";
+
+  const allButton = document.createElement("button");
+  allButton.className = "category" + (selectedCategory === "all" ? " active" : "");
+  allButton.textContent = "All";
+  allButton.onclick = () => filterCategory("all", allButton);
+  box.appendChild(allButton);
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.className = "category" + (selectedCategory === category.id ? " active" : "");
+    button.textContent = category.name;
+    button.onclick = () => filterCategory(category.id, button);
+    box.appendChild(button);
+  });
+
+  if (!categories.length) {
+    const note = document.createElement("span");
+    note.className = "message";
+    note.textContent = "No categories available yet.";
+    box.appendChild(note);
+  }
+}
+
+function filterCategory(id, button) {
+  selectedCategory = id;
+  document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts();
+}
+
+function renderProducts() {
+  const box = document.getElementById("productList");
+  const search = document.getElementById("searchInput").value.toLowerCase().trim();
+
+  const filtered = products.filter(product => {
+    const matchesCategory = selectedCategory === "all" ||
+      product.category_id === selectedCategory;
+    const matchesSearch = (product.name || "").toLowerCase().includes(search) ||
+      (product.description || "").toLowerCase().includes(search);
+    return matchesCategory && matchesSearch;
+  });
+
+  box.innerHTML = "";
+
+  if (!filtered.length) {
+    box.innerHTML = '<div class="message">No products found. Please check back soon.</div>';
+    return;
+  }
+
+  filtered.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const img = document.createElement("img");
+    img.src = product.image_url || "https://placehold.co/500x400?text=MEEMAISION";
+    img.alt = product.name || "Product";
+    img.loading = "lazy";
+    img.onerror = () => { img.src = "https://placehold.co/500x400?text=MEEMAISION"; };
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const description = document.createElement("p");
+    description.textContent = product.description || "";
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = money(product.price);
+
+    info.append(name, description, price);
+
+    if (product.old_price && Number(product.old_price) > Number(product.price)) {
+      const old = document.createElement("span");
+      old.className = "old-price";
+      old.textContent = money(product.old_price);
+      info.appendChild(old);
     }
 
-    updateCart();
-  }
+    const add = document.createElement("button");
+    add.className = "add-btn";
+    add.textContent = Number(product.stock) > 0 ? "ADD TO CART" : "OUT OF STOCK";
+    add.disabled = Number(product.stock) <= 0;
+    add.onclick = () => addToCart(product);
 
-  function updateCart() {
-    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-    document.getElementById("cartCount").textContent = count;
+    info.appendChild(add);
+    card.append(img, info);
+    box.appendChild(card);
+  });
+}
 
-    const total = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
-    );
-
-    document.getElementById("cartTotal").textContent =
-      "Total: ₦" + total.toLocaleString("en-NG");
-
-    document.getElementById("cartItems").innerHTML =
-      cart.length
-        ? cart.map(item => `
-          <div class="cart-item">
-            <div>
-              <strong>${escapeHTML(item.name)}</strong><br>
-              ₦${item.price.toLocaleString("en-NG")} × ${item.quantity}
-            </div>
-            <button onclick="removeItem('${encodeURIComponent(item.name)}')">Remove</button>
-          </div>
-        `).join("")
-        : "Your cart is empty.";
-  }
-
-  function removeItem(encodedName) {
-    const name = decodeURIComponent(encodedName);
-    cart = cart.filter(item => item.name !== name);
-    updateCart();
-  }
-
-  function openCart() {
-    document.getElementById("cartPanel").classList.add("open");
-  }
-
-  function closeCart() {
-    document.getElementById("cartPanel").classList.remove("open");
-  }
-
-  function closeCartOutside(event) {
-    if (event.target.id === "cartPanel") closeCart();
-  }
-
-  function checkoutNotice() {
-    alert("Checkout will be available after we connect the secure order and payment system.");
-  }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-  }
-
-  function searchProducts() {
-    const search = document.getElementById("searchInput").value.toLowerCase();
-    document.querySelectorAll(".product").forEach(product => {
-      product.style.display =
-        product.dataset.name.includes(search) ? "" : "none";
+function addToCart(product) {
+  const existing = cart.find(item => item.id === product.id);
+  if (existing) {
+    if (existing.quantity >= Number(product.stock)) {
+      alert("You have reached the available stock for this product.");
+      return;
+    }
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price),
+      image_url: product.image_url,
+      quantity: 1,
+      stock: Number(product.stock)
     });
   }
-</script>
+  saveCart();
+  alert("Product added to your cart.");
+}
 
+function saveCart() {
+  localStorage.setItem("meemaision_cart", JSON.stringify(cart));
+  updateCartCount();
+  renderCart();
+}
+
+function updateCartCount() {
+  document.getElementById("cartCount").textContent =
+    cart.reduce((total, item) => total + item.quantity, 0);
+}
+
+function renderCart() {
+  const box = document.getElementById("cartItems");
+  box.innerHTML = "";
+  let total = 0;
+
+  if (!cart.length) {
+    box.textContent = "Your cart is empty.";
+  }
+
+  cart.forEach(item => {
+    total += item.price * item.quantity;
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const details = document.createElement("span");
+    details.textContent = item.name + " × " + item.quantity + " — " +
+      money(item.price * item.quantity);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+    remove.onclick = () => {
+      cart = cart.filter(product => product.id !== item.id);
+      saveCart();
+    };
+
+    row.append(details, remove);
+    box.appendChild(row);
+  });
+
+  document.getElementById("cartTotal").textContent = "Total: " + money(total);
+}
+
+function openCart() {
+  document.getElementById("cartPanel").style.display = "block";
+  renderCart();
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").style.display = "none";
+}
+
+loadStore();
+</script>
 </body>
-  </html>
-  
+</html>
