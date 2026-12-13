@@ -8,34 +8,50 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MEEMAISION">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
 <link rel="manifest" href="/manifest.json">
-<link rel="icon" href="/icon-192.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+
 <title>MEEMAISION | Shop Everything</title>
+
 <style>
-:root{--black:#111;--gold:#d6ad55;--white:#fff;--grey:#f5f5f5}
+:root{--black:#111;--gold:#d6ad55;--white:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;color:#222;background:#fff}
-header{background:#111;color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px;color:#e3bd68}
+
+header{
+background:#111;color:white;padding:12px 5%;
+display:flex;align-items:center;justify-content:space-between;
+gap:15px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand-logo{width:175px;height:65px;object-fit:contain}
 nav{display:flex;gap:20px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:14px}
+
 .cart-btn{background:#d6ad55;color:#111;border:0;padding:11px 16px;border-radius:5px;font-weight:bold;cursor:pointer}
-#installBtn{background:#fff;color:#111;border:2px solid #d6ad55}
+#installBtn{background:white;color:#111;border:2px solid #d6ad55}
 #installBtn:disabled{opacity:.7;cursor:default}
+
 .hero{background:linear-gradient(120deg,#111,#29251d);color:white;padding:75px 7%;text-align:center}
 .hero small{color:#e2bd6c;letter-spacing:3px;font-weight:bold}
 .hero h1{font-size:clamp(35px,7vw,60px);margin:18px 0}
 .hero p{color:#ddd;line-height:1.7;max-width:550px;margin:0 auto 25px}
 .gold-btn{display:inline-block;background:#d6ad55;color:#111;padding:14px 25px;text-decoration:none;border-radius:4px;font-weight:bold}
+
 section{padding:45px 5%}
 .section-title{text-align:center;margin-bottom:25px}
 .section-title h2{font-size:27px;margin-bottom:8px}
 .section-title p{color:#777;font-size:14px}
+
 .categories{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.category{border:1px solid #ddd;padding:12px 20px;border-radius:25px;background:#fff;cursor:pointer}
+.category{border:1px solid #ddd;padding:12px 20px;border-radius:25px;background:white;cursor:pointer}
 .category.active,.category:hover{background:#111;color:#e3bd68;border-color:#111}
+
 .search-wrap{max-width:550px;margin:0 auto 28px}
 .search-wrap input{width:100%;padding:15px;border:1px solid #ddd;border-radius:5px;font-size:15px}
+
 .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
 .product{border:1px solid #eee;border-radius:7px;overflow:hidden;background:white}
 .product img{width:100%;height:190px;object-fit:cover;background:#eee}
@@ -48,11 +64,15 @@ section{padding:45px 5%}
 .add-btn:disabled{background:#aaa;cursor:not-allowed}
 .whatsapp-product{display:block;width:100%;margin-top:9px;padding:12px;background:#168b49;color:white;text-align:center;text-decoration:none;border-radius:4px;font-size:13px;font-weight:bold}
 .message{text-align:center;color:#777;padding:35px 10px;grid-column:1/-1}
+
 footer{background:#111;color:#ddd;text-align:center;padding:35px 15px;line-height:2}
+.footer-logo{width:160px;height:75px;object-fit:contain;display:block;margin:0 auto 12px}
 footer strong{color:#e3bd68}
 .footer-whatsapp{display:inline-block;background:#168b49;color:white;padding:11px 20px;border-radius:5px;text-decoration:none;font-weight:bold;margin:12px 0}
+
 #whatsappFloat{position:fixed;right:18px;bottom:20px;z-index:9;background:#20b85a;color:white;text-decoration:none;border-radius:40px;padding:14px 19px;box-shadow:0 3px 12px #0004;font-weight:bold;display:flex;align-items:center;gap:8px}
 #whatsappFloat span{font-size:21px}
+
 #cartPanel{display:none;position:fixed;inset:0;background:#0008;z-index:10}
 .cart-box{background:white;width:min(420px,92%);margin:8vh auto;padding:22px;border-radius:8px;max-height:80vh;overflow:auto}
 .cart-head{display:flex;justify-content:space-between;margin-bottom:20px}
@@ -60,86 +80,94 @@ footer strong{color:#e3bd68}
 .cart-item button{border:0;background:none;color:#b00}
 .close-btn{border:0;background:none;font-size:23px}
 .checkout-note{font-size:13px;color:#777;margin-top:15px;line-height:1.5}
+
 @media(max-width:600px){
- header{justify-content:center}
- nav{justify-content:center}
- .hero{padding:55px 6%}
- section{padding:35px 5%}
- #whatsappFloat{right:12px;bottom:14px;padding:12px 15px}
+header{justify-content:center}
+.brand-logo{width:155px;height:58px}
+nav{justify-content:center}
+.hero{padding:55px 6%}
+section{padding:35px 5%}
+#whatsappFloat{right:12px;bottom:14px;padding:12px 15px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">MEEMAISION</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#categories">Categories</a>
-    <a href="#shop">Shop</a>
-  </nav>
-  <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
-  <button id="installBtn" class="cart-btn" onclick="installApp()">INSTALL APP</button>
+<a class="brand" href="#home" aria-label="MEEMAISION Home">
+<img class="brand-logo" src="/logo.png" alt="MEEMAISION Logo">
+</a>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#shop">Shop</a>
+</nav>
+
+<button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+<button id="installBtn" class="cart-btn" onclick="installApp()">INSTALL APP</button>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <small>WELCOME TO MEEMAISION</small>
-  <h1>Shop Everything.<br>Shop Smarter.</h1>
-  <p>Discover quality products, great value and a shopping experience designed around you.</p>
-  <a href="#shop" class="gold-btn">SHOP NOW</a>
+<small>WELCOME TO MEEMAISION</small>
+<h1>Shop Everything.<br>Shop Smarter.</h1>
+<p>Discover quality products, great value and a shopping experience designed around you.</p>
+<a href="#shop" class="gold-btn">SHOP NOW</a>
 </section>
 
 <section id="categories">
-  <div class="section-title">
-    <h2>Shop by Category</h2>
-    <p>Explore our product collections</p>
-  </div>
-  <div class="categories" id="categoryList">
-    <button class="category active" onclick="filterCategory('all',this)">All</button>
-    <span class="message">Loading categories...</span>
-  </div>
+<div class="section-title">
+<h2>Shop by Category</h2>
+<p>Explore our product collections</p>
+</div>
+<div class="categories" id="categoryList">
+<div class="message">Loading categories...</div>
+</div>
 </section>
 
 <section id="shop">
-  <div class="section-title">
-    <h2>Our Products</h2>
-    <p>Find something you love</p>
-  </div>
-  <div class="search-wrap">
-    <input id="searchInput" type="search" placeholder="Search for products..." oninput="renderProducts()">
-  </div>
-  <div class="products" id="productList">
-    <div class="message">Loading products...</div>
-  </div>
+<div class="section-title">
+<h2>Our Products</h2>
+<p>Find something you love</p>
+</div>
+<div class="search-wrap">
+<input id="searchInput" type="search" placeholder="Search for products..." oninput="renderProducts()">
+</div>
+<div class="products" id="productList">
+<div class="message">Loading products...</div>
+</div>
 </section>
 </main>
 
 <footer>
-  <strong>MEEMAISION</strong><br>
-  Shop everything. Shop smarter.<br>
-  Quality shopping, made simple.<br>
-  <a class="footer-whatsapp" href="https://wa.me/2349042633844?text=Hello%20MEEMAISION%2C%20I%20need%20assistance." target="_blank" rel="noopener">CONTACT US ON WHATSAPP</a><br>
-  © 2026 MEEMAISION. All rights reserved.
+<img class="footer-logo" src="/logo.png" alt="MEEMAISION Logo">
+<strong>MEEMAISION</strong><br>
+Shop everything. Shop smarter.<br>
+Quality shopping, made simple.<br>
+<a class="footer-whatsapp" href="https://wa.me/2349042633844?text=Hello%20MEEMAISION%2C%20I%20need%20assistance." target="_blank" rel="noopener">CONTACT US ON WHATSAPP</a><br>
+© 2026 MEEMAISION. All rights reserved.
 </footer>
 
 <a id="whatsappFloat" href="https://wa.me/2349042633844?text=Hello%20MEEMAISION%2C%20I%20need%20assistance." target="_blank" rel="noopener" aria-label="Chat with MEEMAISION on WhatsApp">
-  <span>☏</span> Chat with Us
+<span>☏</span> Chat with Us
 </a>
 
 <div id="cartPanel" onclick="if(event.target.id==='cartPanel')closeCart()">
-  <div class="cart-box">
-    <div class="cart-head">
-      <h2>Your Cart</h2>
-      <button class="close-btn" onclick="closeCart()">×</button>
-    </div>
-    <div id="cartItems"></div>
-    <h3 id="cartTotal" style="margin-top:18px">Total: ₦0</h3>
-    <p class="checkout-note">Secure checkout and payment will be enabled after we complete the order and payment system.</p>
-  </div>
+<div class="cart-box">
+<div class="cart-head">
+<h2>Your Cart</h2>
+<button class="close-btn" onclick="closeCart()">×</button>
+</div>
+<div id="cartItems"></div>
+<h3 id="cartTotal" style="margin-top:18px">Total: ₦0</h3>
+<p class="checkout-note">Secure checkout and payment will be enabled after we complete the order and payment system.</p>
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL = "https://xqpcuntxdrehmyngxcul.supabase.co";
 const SUPABASE_KEY = "sb_publishable_KTRliThl_Gv3VC_W_bdjsQ_GOCkO-km";
@@ -150,308 +178,284 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let products = [];
 let categories = [];
 let selectedCategory = "all";
-let cart = JSON.parse(localStorage.getItem("meemaision_cart") || "[]");
+let cart = [];
+
+try {
+cart = JSON.parse(localStorage.getItem("meemaision_cart") || "[]");
+if (!Array.isArray(cart)) cart = [];
+} catch {
+cart = [];
+}
 
 const money = amount => "₦" + Number(amount || 0).toLocaleString("en-NG");
 
 function whatsappLink(message) {
-  return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 }
 
 async function loadStore() {
-  const productBox = document.getElementById("productList");
+const productBox = document.getElementById("productList");
 
-  try {
-    const [categoryResult, productResult] = await Promise.all([
-      db.from("categories")
-        .select("id,name,active")
-        .eq("active", true)
-        .order("name"),
-      db.from("products")
-        .select("id,category_id,name,description,price,old_price,image_url,stock,featured,active")
-        .eq("active", true)
-        .order("created_at", {ascending:false})
-    ]);
+try {
+const [categoryResult, productResult] = await Promise.all([
+db.from("categories").select("id,name,active").eq("active",true).order("name"),
+db.from("products").select("id,category_id,name,description,price,old_price,image_url,stock,featured,active").eq("active",true).order("created_at",{ascending:false})
+]);
 
-    if (categoryResult.error) throw categoryResult.error;
-    if (productResult.error) throw productResult.error;
+if (categoryResult.error) throw categoryResult.error;
+if (productResult.error) throw productResult.error;
 
-    categories = categoryResult.data || [];
-    products = productResult.data || [];
+categories = categoryResult.data || [];
+products = productResult.data || [];
 
-    renderCategories();
-    renderProducts();
-    updateCartCount();
+renderCategories();
+renderProducts();
+updateCartCount();
 
-  } catch (error) {
-    console.error("Store loading error:", error);
-    productBox.innerHTML =
-      '<div class="message">We could not load products right now. Please refresh the page and try again.</div>';
-    document.getElementById("categoryList").innerHTML =
-      '<div class="message">Categories could not be loaded.</div>';
-  }
+} catch(error) {
+console.error("Store loading error:",error);
+productBox.innerHTML = '<div class="message">We could not load products right now. Please refresh the page and try again.</div>';
+document.getElementById("categoryList").innerHTML = '<div class="message">Categories could not be loaded.</div>';
+}
 }
 
 function renderCategories() {
-  const box = document.getElementById("categoryList");
-  box.innerHTML = "";
+const box = document.getElementById("categoryList");
+box.innerHTML = "";
 
-  const allButton = document.createElement("button");
-  allButton.className = "category" + (selectedCategory === "all" ? " active" : "");
-  allButton.textContent = "All";
-  allButton.onclick = () => filterCategory("all", allButton);
-  box.appendChild(allButton);
+const allButton = document.createElement("button");
+allButton.className = "category" + (selectedCategory === "all" ? " active" : "");
+allButton.textContent = "All";
+allButton.onclick = () => filterCategory("all",allButton);
+box.appendChild(allButton);
 
-  categories.forEach(category => {
-    const button = document.createElement("button");
-    button.className = "category" + (selectedCategory === category.id ? " active" : "");
-    button.textContent = category.name;
-    button.onclick = () => filterCategory(category.id, button);
-    box.appendChild(button);
-  });
+categories.forEach(category => {
+const button = document.createElement("button");
+button.className = "category" + (selectedCategory === category.id ? " active" : "");
+button.textContent = category.name;
+button.onclick = () => filterCategory(category.id,button);
+box.appendChild(button);
+});
 
-  if (!categories.length) {
-    const note = document.createElement("span");
-    note.className = "message";
-    note.textContent = "No categories available yet.";
-    box.appendChild(note);
-  }
+if (!categories.length) {
+const note = document.createElement("span");
+note.className = "message";
+note.textContent = "No categories available yet.";
+box.appendChild(note);
+}
 }
 
-function filterCategory(id, button) {
-  selectedCategory = id;
-  document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
-  button.classList.add("active");
-  renderProducts();
+function filterCategory(id,button) {
+selectedCategory = id;
+document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
+button.classList.add("active");
+renderProducts();
 }
 
 function renderProducts() {
-  const box = document.getElementById("productList");
-  const search = document.getElementById("searchInput").value.toLowerCase().trim();
+const box = document.getElementById("productList");
+const search = document.getElementById("searchInput").value.toLowerCase().trim();
 
-  const filtered = products.filter(product => {
-    const matchesCategory = selectedCategory === "all" ||
-      product.category_id === selectedCategory;
-    const matchesSearch = (product.name || "").toLowerCase().includes(search) ||
-      (product.description || "").toLowerCase().includes(search);
-    return matchesCategory && matchesSearch;
-  });
+const filtered = products.filter(product => {
+const matchesCategory = selectedCategory === "all" || product.category_id === selectedCategory;
+const matchesSearch = (product.name || "").toLowerCase().includes(search) || (product.description || "").toLowerCase().includes(search);
+return matchesCategory && matchesSearch;
+});
 
-  box.innerHTML = "";
+box.innerHTML = "";
 
-  if (!filtered.length) {
-    box.innerHTML = '<div class="message">No products found. Please check back soon.</div>';
-    return;
-  }
+if (!filtered.length) {
+box.innerHTML = '<div class="message">No products found. Please check back soon.</div>';
+return;
+}
 
-  filtered.forEach(product => {
-    const card = document.createElement("article");
-    card.className = "product";
+filtered.forEach(product => {
+const card = document.createElement("article");
+card.className = "product";
 
-    const img = document.createElement("img");
-    img.src = product.image_url || "https://placehold.co/500x400?text=MEEMAISION";
-    img.alt = product.name || "Product";
-    img.loading = "lazy";
-    img.onerror = () => { img.src = "https://placehold.co/500x400?text=MEEMAISION"; };
+const img = document.createElement("img");
+img.src = product.image_url || "https://placehold.co/500x400?text=MEEMAISION";
+img.alt = product.name || "Product";
+img.loading = "lazy";
+img.onerror = () => { img.src = "https://placehold.co/500x400?text=MEEMAISION"; };
 
-    const info = document.createElement("div");
-    info.className = "product-info";
+const info = document.createElement("div");
+info.className = "product-info";
 
-    const name = document.createElement("h3");
-    name.textContent = product.name;
+const name = document.createElement("h3");
+name.textContent = product.name;
 
-    const description = document.createElement("p");
-    description.textContent = product.description || "";
+const description = document.createElement("p");
+description.textContent = product.description || "";
 
-    const price = document.createElement("span");
-    price.className = "price";
-    price.textContent = money(product.price);
+const price = document.createElement("span");
+price.className = "price";
+price.textContent = money(product.price);
 
-    info.append(name, description, price);
+info.append(name,description,price);
 
-    if (product.old_price && Number(product.old_price) > Number(product.price)) {
-      const old = document.createElement("span");
-      old.className = "old-price";
-      old.textContent = money(product.old_price);
-      info.appendChild(old);
-    }
+if (product.old_price && Number(product.old_price) > Number(product.price)) {
+const old = document.createElement("span");
+old.className = "old-price";
+old.textContent = money(product.old_price);
+info.appendChild(old);
+}
 
-    const add = document.createElement("button");
-    add.className = "add-btn";
-    add.textContent = Number(product.stock) > 0 ? "ADD TO CART" : "OUT OF STOCK";
-    add.disabled = Number(product.stock) <= 0;
-    add.onclick = () => addToCart(product);
+const add = document.createElement("button");
+add.className = "add-btn";
+add.textContent = Number(product.stock) > 0 ? "ADD TO CART" : "OUT OF STOCK";
+add.disabled = Number(product.stock) <= 0;
+add.onclick = () => addToCart(product);
 
-    const ask = document.createElement("a");
-    ask.className = "whatsapp-product";
-    ask.href = whatsappLink(
-      "Hello MEEMAISION, I am interested in this product:\n\n" +
-      "Product: " + product.name + "\n" +
-      "Price: " + money(product.price) + "\n\n" +
-      "Please tell me more about its availability."
-    );
-    ask.target = "_blank";
-    ask.rel = "noopener";
-    ask.textContent = "ASK ABOUT THIS PRODUCT ON WHATSAPP";
+const ask = document.createElement("a");
+ask.className = "whatsapp-product";
+ask.href = whatsappLink("Hello MEEMAISION, I am interested in this product:\n\nProduct: " + product.name + "\nPrice: " + money(product.price) + "\n\nPlease tell me more about its availability.");
+ask.target = "_blank";
+ask.rel = "noopener";
+ask.textContent = "ASK ABOUT THIS PRODUCT ON WHATSAPP";
 
-    info.append(add, ask);
-    card.append(img, info);
-    box.appendChild(card);
-  });
+info.append(add,ask);
+card.append(img,info);
+box.appendChild(card);
+});
 }
 
 function addToCart(product) {
-  const existing = cart.find(item => item.id === product.id);
-  if (existing) {
-    if (existing.quantity >= Number(product.stock)) {
-      alert("You have reached the available stock for this product.");
-      return;
-    }
-    existing.quantity++;
-  } else {
-    cart.push({
-      id: product.id,
-      name: product.name,
-      price: Number(product.price),
-      image_url: product.image_url,
-      quantity: 1,
-      stock: Number(product.stock)
-    });
-  }
-  saveCart();
-  alert("Product added to your cart.");
+const existing = cart.find(item => item.id === product.id);
+
+if (existing) {
+if (existing.quantity >= Number(product.stock)) {
+alert("You have reached the available stock for this product.");
+return;
+}
+existing.quantity++;
+} else {
+cart.push({
+id:product.id,
+name:product.name,
+price:Number(product.price),
+image_url:product.image_url,
+quantity:1,
+stock:Number(product.stock)
+});
+}
+
+saveCart();
+alert("Product added to your cart.");
 }
 
 function saveCart() {
-  localStorage.setItem("meemaision_cart", JSON.stringify(cart));
-  updateCartCount();
-  renderCart();
+localStorage.setItem("meemaision_cart",JSON.stringify(cart));
+updateCartCount();
+renderCart();
 }
 
 function updateCartCount() {
-  document.getElementById("cartCount").textContent =
-    cart.reduce((total, item) => total + item.quantity, 0);
+document.getElementById("cartCount").textContent = cart.reduce((total,item) => total + item.quantity,0);
 }
 
 function renderCart() {
-  const box = document.getElementById("cartItems");
-  box.innerHTML = "";
-  let total = 0;
+const box = document.getElementById("cartItems");
+box.innerHTML = "";
+let total = 0;
 
-  if (!cart.length) {
-    box.textContent = "Your cart is empty.";
-  }
+if (!cart.length) box.textContent = "Your cart is empty.";
 
-  cart.forEach(item => {
-    total += item.price * item.quantity;
+cart.forEach(item => {
+total += item.price * item.quantity;
 
-    const row = document.createElement("div");
-    row.className = "cart-item";
+const row = document.createElement("div");
+row.className = "cart-item";
 
-    const details = document.createElement("span");
-    details.textContent = item.name + " × " + item.quantity + " — " +
-      money(item.price * item.quantity);
+const details = document.createElement("span");
+details.textContent = item.name + " × " + item.quantity + " — " + money(item.price * item.quantity);
 
-    const remove = document.createElement("button");
-    remove.textContent = "Remove";
-    remove.onclick = () => {
-      cart = cart.filter(product => product.id !== item.id);
-      saveCart();
-    };
+const remove = document.createElement("button");
+remove.textContent = "Remove";
+remove.onclick = () => {
+cart = cart.filter(product => product.id !== item.id);
+saveCart();
+};
 
-    row.append(details, remove);
-    box.appendChild(row);
-  });
+row.append(details,remove);
+box.appendChild(row);
+});
 
-  document.getElementById("cartTotal").textContent = "Total: " + money(total);
+document.getElementById("cartTotal").textContent = "Total: " + money(total);
 }
 
 function openCart() {
-  document.getElementById("cartPanel").style.display = "block";
-  renderCart();
+document.getElementById("cartPanel").style.display = "block";
+renderCart();
 }
 
 function closeCart() {
-  document.getElementById("cartPanel").style.display = "none";
+document.getElementById("cartPanel").style.display = "none";
 }
 
 /* APP INSTALLATION */
 
 let deferredInstallPrompt = null;
-
 const installBtn = document.getElementById("installBtn");
 
 function checkInstalled() {
-  return window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true;
+return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 }
 
 if (checkInstalled()) {
-  installBtn.textContent = "APP INSTALLED";
-  installBtn.disabled = true;
+installBtn.textContent = "APP INSTALLED";
+installBtn.disabled = true;
 }
 
-window.addEventListener("beforeinstallprompt", event => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  installBtn.textContent = "INSTALL APP";
+window.addEventListener("beforeinstallprompt",event => {
+event.preventDefault();
+deferredInstallPrompt = event;
+installBtn.textContent = "INSTALL APP";
 });
 
-window.addEventListener("appinstalled", () => {
-  deferredInstallPrompt = null;
-  installBtn.textContent = "APP INSTALLED";
-  installBtn.disabled = true;
+window.addEventListener("appinstalled",() => {
+deferredInstallPrompt = null;
+installBtn.textContent = "APP INSTALLED";
+installBtn.disabled = true;
 });
 
 async function installApp() {
-  if (checkInstalled()) {
-    alert("MEEMAISION is already installed on your device.");
-    return;
-  }
+if (checkInstalled()) {
+alert("MEEMAISION is already installed on your device.");
+return;
+}
 
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const result = await deferredInstallPrompt.userChoice;
+if (deferredInstallPrompt) {
+deferredInstallPrompt.prompt();
+const result = await deferredInstallPrompt.userChoice;
 
-    if (result.outcome === "accepted") {
-      installBtn.textContent = "APP INSTALLED";
-      installBtn.disabled = true;
-    }
+if (result.outcome === "accepted") {
+installBtn.textContent = "APP INSTALLED";
+installBtn.disabled = true;
+}
 
-    deferredInstallPrompt = null;
-    return;
-  }
+deferredInstallPrompt = null;
+return;
+}
 
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-  if (isIOS) {
-    alert(
-      "INSTALL MEEMAISION ON IPHONE\n\n" +
-      "1. Open this website in Safari.\n" +
-      "2. Tap the Share icon.\n" +
-      "3. Select Add to Home Screen.\n" +
-      "4. Tap Add."
-    );
-    return;
-  }
+if (isIOS) {
+alert("INSTALL MEEMAISION ON IPHONE\n\n1. Open this website in Safari.\n2. Tap the Share icon.\n3. Select Add to Home Screen.\n4. Tap Add.");
+return;
+}
 
-  alert(
-    "INSTALL MEEMAISION\n\n" +
-    "1. Open this website in Chrome.\n" +
-    "2. Tap the three dots menu.\n" +
-    "3. Select Install app or Add to Home screen."
-  );
+alert("INSTALL MEEMAISION\n\n1. Open this website in Chrome.\n2. Tap the three dots menu.\n3. Select Install app or Add to Home screen.");
 }
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js")
-      .catch(error => console.error("Service worker registration failed:", error));
-  });
+window.addEventListener("load",() => {
+navigator.serviceWorker.register("/sw.js").catch(error => console.error("Service worker registration failed:",error));
+});
 }
 
 loadStore();
 </script>
+
 </body>
-  </html>
-  
+</html>
