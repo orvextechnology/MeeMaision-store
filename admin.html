@@ -10,6 +10,19 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f5f5f5;color:#222;font-family:Arial,sans-serif}
 header{background:#111;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .admin-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.admin-brand img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  background:white;
+  border-radius:6px;
+  padding:3px;
+}
 header strong{color:#e3bd68;font-size:21px}
 button{cursor:pointer;border:0;border-radius:5px;padding:12px 16px;font-weight:bold}
 button:disabled{opacity:.6;cursor:wait}
@@ -47,7 +60,14 @@ label{font-size:13px;font-weight:bold}
 </style>
 </head>
 <body>
-<header><strong>MEEMAISION ADMIN</strong><button class="logout" id="logoutBtn">LOG OUT</button></header>
+<header>
+  <div class="admin-brand">
+    <img src="/meemaision-logo-1.png" alt="MEEMAISION Logo">
+    <strong>MEEMAISION ADMIN</strong>
+  </div>
+  <button class="logout" id="logoutBtn">LOG OUT</button>
+</header>
+
 <main>
 <div class="panel" id="loginPanel">
 <h2>Admin Login</h2><p class="small">Sign in using your MEEMAISION administrator account.</p>
