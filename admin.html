@@ -201,11 +201,15 @@ function message(id,text){
   $(id).textContent=text;
 }
 
+function makeId(){
+  return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);
+}
+
 function slugify(value){
   return value.toLowerCase().trim()
     .replace(/[^a-z0-9]+/g,"-")
     .replace(/^-|-$/g,"")+"-"+Date.now().toString().slice(-5);
-}
+  }
 
 async function checkAdmin(){
   const {data:{session}}=await db.auth.getSession();
