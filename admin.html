@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,19 +11,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f5f5f5;color:#222;font-family:Arial,sans-serif}
 header{background:#111;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .admin-brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.admin-brand img{
-  width:48px;
-  height:48px;
-  object-fit:contain;
-  background:white;
-  border-radius:6px;
-  padding:3px;
-}
+.admin-brand{display:flex;align-items:center;gap:12px}
+.admin-brand img{width:48px;height:48px;object-fit:contain;background:white;border-radius:6px;padding:3px}
 header strong{color:#e3bd68;font-size:21px}
 button{cursor:pointer;border:0;border-radius:5px;padding:12px 16px;font-weight:bold}
 button:disabled{opacity:.6;cursor:wait}
@@ -40,6 +30,7 @@ label{font-size:13px;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .product{border:1px solid #eee;border-radius:7px;padding:13px;min-width:0}
 .product img{width:100%;height:170px;object-fit:cover;background:#eee;border-radius:4px;cursor:zoom-in}
+.product video{width:100%;max-height:220px;background:#111;border-radius:5px;margin-top:8px}
 .product h3{font-size:16px}
 .product button{margin:4px 3px 0 0}
 .hidden{display:none}
@@ -49,6 +40,7 @@ label{font-size:13px;font-weight:bold}
 .preview-tile img{width:100%;height:105px;object-fit:cover;display:block;cursor:zoom-in}
 .preview-tile span{display:block;font-size:11px;padding:5px;overflow-wrap:anywhere}
 .preview-tile button{position:absolute;top:4px;right:4px;padding:5px 8px;background:#b42318;color:white}
+#videoPreview{width:100%;max-width:450px;max-height:260px;background:#111;border-radius:7px;margin:8px 0 18px}
 .photo-strip{display:flex;gap:7px;overflow-x:auto;margin:8px 0}
 .photo-strip img{width:65px;height:65px;object-fit:cover;border-radius:4px;cursor:zoom-in;border:1px solid #ddd}
 #imageModal{display:none;position:fixed;inset:0;background:#000e;z-index:1000;align-items:center;justify-content:center;padding:15px}
@@ -60,6 +52,7 @@ label{font-size:13px;font-weight:bold}
 </style>
 </head>
 <body>
+
 <header>
   <div class="admin-brand">
     <img src="/meemaision-logo-1.png" alt="MEEMAISION Logo">
@@ -69,89 +62,293 @@ label{font-size:13px;font-weight:bold}
 </header>
 
 <main>
+
 <div class="panel" id="loginPanel">
-<h2>Admin Login</h2><p class="small">Sign in using your MEEMAISION administrator account.</p>
-<label>Email Address</label><input id="email" type="email" placeholder="Admin email">
-<label>Password</label><input id="password" type="password" placeholder="Password">
+<h2>Admin Login</h2>
+<p class="small">Sign in using your MEEMAISION administrator account.</p>
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Admin email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
 <button class="gold" id="loginBtn">SIGN IN</button>
 <div class="status" id="loginMessage">Please sign in to continue.</div>
 </div>
+
 <div id="dashboard" class="hidden">
-<div class="panel"><h2>Dashboard</h2><p id="welcome">Welcome to MEEMAISION.</p><div class="status" id="adminMessage">Checking administrator access...</div></div>
+
 <div class="panel">
-<h2>Add Category</h2><label>Category Name</label><input id="categoryName" placeholder="Example: Electronics">
-<button class="gold" id="addCategoryBtn">ADD CATEGORY</button><div id="categoryMessage" class="small"></div>
+<h2>Dashboard</h2>
+<p id="welcome">Welcome to MEEMAISION.</p>
+<div class="status" id="adminMessage">Checking administrator access...</div>
 </div>
+
+<div class="panel">
+<h2>Add Category</h2>
+<label>Category Name</label>
+<input id="categoryName" placeholder="Example: Electronics">
+<button class="gold" id="addCategoryBtn">ADD CATEGORY</button>
+<div id="categoryMessage" class="small"></div>
+</div>
+
 <div class="panel">
 <h2>Add Product</h2>
+
 <form id="productForm">
-<label>Product Name</label><input id="productName" required placeholder="Enter product name">
-<label>Category</label><select id="productCategory" required><option value="">Select category</option></select>
-<label>Description</label><textarea id="productDescription" placeholder="Describe your product"></textarea>
+
+<label>Product Name</label>
+<input id="productName" required placeholder="Enter product name">
+
+<label>Category</label>
+<select id="productCategory" required>
+<option value="">Select category</option>
+</select>
+
+<label>Description</label>
+<textarea id="productDescription" placeholder="Describe your product"></textarea>
+
 <div class="grid">
-<div><label>Price (₦)</label><input id="productPrice" type="number" min="0" step="0.01" required></div>
-<div><label>Old Price (₦) — Optional</label><input id="productOldPrice" type="number" min="0" step="0.01"></div>
-<div><label>Stock Quantity</label><input id="productStock" type="number" min="0" required value="1"></div>
+<div>
+<label>Price (₦)</label>
+<input id="productPrice" type="number" min="0" step="0.01" required>
 </div>
+<div>
+<label>Old Price (₦) — Optional</label>
+<input id="productOldPrice" type="number" min="0" step="0.01">
+</div>
+<div>
+<label>Stock Quantity</label>
+<input id="productStock" type="number" min="0" required value="1">
+</div>
+</div>
+
 <label>Product Pictures</label>
 <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
+
 <button type="button" class="dark" id="addPictureBtn">+ ADD PICTURE</button>
 <p class="small">Select pictures one at a time. Tap Add Picture again to add more. Maximum 5MB per picture.</p>
+
 <div id="selectedPreview"></div>
-<label><input id="featured" type="checkbox" style="width:auto;margin:0 6px 0 0"> Featured Product</label><br><br>
+
+<hr>
+
+<label>Product Video (Optional)</label>
+<input id="productVideo" type="file" accept="video/mp4,video/webm,video/quicktime" style="display:none">
+
+<button type="button" class="dark" id="addVideoBtn">+ ADD PRODUCT VIDEO</button>
+<button type="button" class="danger hidden" id="removeVideoBtn">REMOVE VIDEO</button>
+
+<p class="small">Upload one MP4, WebM or MOV video. Maximum 50MB.</p>
+<div id="videoName" class="small"></div>
+<video id="videoPreview" class="hidden" controls playsinline></video>
+
+<br><br>
+
+<label>
+<input id="featured" type="checkbox" style="width:auto;margin:0 6px 0 0">
+Featured Product
+</label>
+
+<br><br>
+
 <button class="gold" type="submit" id="saveProductBtn">ADD PRODUCT</button>
 <div id="productMessage" class="small"></div>
+
 </form>
 </div>
-<div class="panel"><h2>Manage Products</h2><div id="productsList" class="grid">Loading products...</div></div>
-<div class="panel"><h2>Store Categories</h2><div id="categoriesList">Loading categories...</div></div>
-<div class="panel"><h2>Customer Orders</h2><p class="small">Orders will appear here as customers place them.</p><div id="ordersList">Loading orders...</div></div>
+
+<div class="panel">
+<h2>Manage Products</h2>
+<div id="productsList" class="grid">Loading products...</div>
+</div>
+
+<div class="panel">
+<h2>Store Categories</h2>
+<div id="categoriesList">Loading categories...</div>
+</div>
+
+<div class="panel">
+<h2>Customer Orders</h2>
+<p class="small">Orders will appear here as customers place them.</p>
+<div id="ordersList">Loading orders...</div>
+</div>
+
 </div>
 </main>
+
 <div id="imageModal" onclick="if(event.target.id==='imageModal')closeImageModal()">
-<div class="modal-inner"><button class="modal-close" onclick="closeImageModal()">×</button><img id="modalImage" alt="Product picture"><div id="modalCaption" class="modal-caption"></div></div>
+<div class="modal-inner">
+<button class="modal-close" onclick="closeImageModal()">×</button>
+<img id="modalImage" alt="Product picture">
+<div id="modalCaption" class="modal-caption"></div>
 </div>
+</div>
+
 <script>
 const SUPABASE_URL="https://xqpcuntxdrehmyngxcul.supabase.co";
 const SUPABASE_KEY="sb_publishable_KTRliThl_Gv3VC_W_bdjsQ_GOCkO-km";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const $=id=>document.getElementById(id);
-let currentUser=null,currentProducts=[],currentCategories=[],selectedFiles=[];
-function message(id,text){$(id).textContent=text}
-function slugify(value){return value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString().slice(-5)}
+
+let currentUser=null;
+let currentProducts=[];
+let currentCategories=[];
+let selectedFiles=[];
+let selectedVideo=null;
+let videoPreviewUrl=null;
+
+function message(id,text){
+  $(id).textContent=text;
+}
+
+function slugify(value){
+  return value.toLowerCase().trim()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"")+"-"+Date.now().toString().slice(-5);
+}
+
 async function checkAdmin(){
-const {data:{session}}=await db.auth.getSession();
-if(!session){showLogin();return}
-currentUser=session.user;
-const {data:profile,error}=await db.from("profiles").select("full_name,role").eq("id",currentUser.id).maybeSingle();
-if(error||!profile||profile.role!=="admin"){message("loginMessage","This account does not have administrator access.");await db.auth.signOut();showLogin();return}
-$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");
-$("welcome").textContent="Welcome, "+(profile.full_name||currentUser.email);message("adminMessage","Administrator access verified.");await loadAll();
+  const {data:{session}}=await db.auth.getSession();
+
+  if(!session){
+    showLogin();
+    return;
+  }
+
+  currentUser=session.user;
+
+  const {data:profile,error}=await db.from("profiles")
+    .select("full_name,role")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if(error||!profile||profile.role!=="admin"){
+    message("loginMessage","This account does not have administrator access.");
+    await db.auth.signOut();
+    showLogin();
+    return;
+  }
+
+  $("loginPanel").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+
+  $("welcome").textContent="Welcome, "+(profile.full_name||currentUser.email);
+  message("adminMessage","Administrator access verified.");
+
+  await loadAll();
 }
-function showLogin(){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden")}
-$("loginBtn").onclick=async()=>{message("loginMessage","Signing in...");const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){message("loginMessage",error.message);return}await checkAdmin()};
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();showLogin();message("loginMessage","You have signed out.")};
-async function loadAll(){await Promise.all([loadCategories(),loadProducts(),loadOrders()])}
-async function loadCategories(){
-const {data,error}=await db.from("categories").select("id,name,active").order("name");
-if(error){message("adminMessage","Category loading failed: "+error.message);return}
-currentCategories=data||[];const select=$("productCategory");select.innerHTML='<option value="">Select category</option>';
-currentCategories.filter(c=>c.active).forEach(c=>{const option=document.createElement("option");option.value=c.id;option.textContent=c.name;select.appendChild(option)});
-const box=$("categoriesList");box.innerHTML="";
-if(!currentCategories.length){box.textContent="No categories created yet.";return}
-currentCategories.forEach(c=>{const row=document.createElement("div");row.className="status";row.textContent=c.name+" — "+(c.active?"Active":"Inactive");box.appendChild(row)});
+
+function showLogin(){
+  $("loginPanel").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
 }
-$("addCategoryBtn").onclick=async()=>{const name=$("categoryName").value.trim();if(!name)return message("categoryMessage","Enter a category name.");message("categoryMessage","Saving category...");
-const {error}=await db.from("categories").insert({name,slug:slugify(name),active:true});if(error){message("categoryMessage",error.message);return}
-$("categoryName").value="";message("categoryMessage","Category added successfully.");await loadCategories()};
-function openImageModal(url,caption){$("modalImage").src=url;$("modalCaption").textContent=caption||"";$("imageModal").style.display="flex"}
-function closeImageModal(){$("imageModal").style.display="none";$("modalImage").src=""}
-$("addPictureBtn").onclick=()=>{
-$("productImage").click();
+
+$("loginBtn").onclick=async()=>{
+  message("loginMessage","Signing in...");
+
+  const {error}=await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+
+  if(error){
+    message("loginMessage",error.message);
+    return;
+  }
+
+  await checkAdmin();
 };
 
+$("logoutBtn").onclick=async()=>{
+  await db.auth.signOut();
+  showLogin();
+  message("loginMessage","You have signed out.");
+};
 
+async function loadAll(){
+  await Promise.all([
+    loadCategories(),
+    loadProducts(),
+    loadOrders()
+  ]);
+}
 
+async function loadCategories(){
+  const {data,error}=await db.from("categories")
+    .select("id,name,active")
+    .order("name");
+
+  if(error){
+    message("adminMessage","Category loading failed: "+error.message);
+    return;
+  }
+
+  currentCategories=data||[];
+
+  const select=$("productCategory");
+  select.innerHTML='<option value="">Select category</option>';
+
+  currentCategories.filter(c=>c.active).forEach(c=>{
+    const option=document.createElement("option");
+    option.value=c.id;
+    option.textContent=c.name;
+    select.appendChild(option);
+  });
+
+  const box=$("categoriesList");
+  box.innerHTML="";
+
+  if(!currentCategories.length){
+    box.textContent="No categories created yet.";
+    return;
+  }
+
+  currentCategories.forEach(c=>{
+    const row=document.createElement("div");
+    row.className="status";
+    row.textContent=c.name+" — "+(c.active?"Active":"Inactive");
+    box.appendChild(row);
+  });
+}
+
+$("addCategoryBtn").onclick=async()=>{
+  const name=$("categoryName").value.trim();
+
+  if(!name){
+    message("categoryMessage","Enter a category name.");
+    return;
+  }
+
+  message("categoryMessage","Saving category...");
+
+  const {error}=await db.from("categories").insert({
+    name,
+    slug:slugify(name),
+    active:true
+  });
+
+  if(error){
+    message("categoryMessage",error.message);
+    return;
+  }
+
+  $("categoryName").value="";
+  message("categoryMessage","Category added successfully.");
+  await loadCategories();
+};
+
+function openImageModal(url,caption){
+  $("modalImage").src=url;
+  $("modalCaption").textContent=caption||"";
+  $("imageModal").style.display="flex";
+}
+
+function closeImageModal(){
+  $("imageModal").style.display="none";
+  $("modalImage").src="";
+}
+
+/* MULTIPLE PRODUCT PICTURES */
 
 $("addPictureBtn").onclick=()=>{
   $("productImage").click();
@@ -189,6 +386,7 @@ function renderSelectedPictures(){
 
     const img=document.createElement("img");
     const url=URL.createObjectURL(file);
+
     img.src=url;
     img.alt=file.name;
     img.onclick=()=>openImageModal(url,file.name);
@@ -212,74 +410,422 @@ function renderSelectedPictures(){
   });
 }
 
-async function loadProductImages(productId,fallback){
-const {data,error}=await db.from("product_images").select("image_url,sort_order").eq("product_id",productId).order("sort_order");
-if(error)return fallback?[fallback]:[];
-const urls=(data||[]).map(x=>x.image_url).filter(Boolean);if(!urls.length&&fallback)urls.push(fallback);return urls;
-}
-async function loadProducts(){
-const {data,error}=await db.from("products").select("id,name,price,stock,image_url,active").order("created_at",{ascending:false});
-if(error){$("productsList").textContent=error.message;return}
-currentProducts=data||[];const box=$("productsList");box.innerHTML="";
-if(!currentProducts.length){box.textContent="No products added yet.";return}
-for(const p of currentProducts){
-const card=document.createElement("div");card.className="product";
-const img=document.createElement("img");img.src=p.image_url||"https://placehold.co/400x300?text=Product";img.alt=p.name;img.onclick=()=>openImageModal(img.src,p.name);img.onerror=()=>img.src="https://placehold.co/400x300?text=Product";
-const name=document.createElement("h3");name.textContent=p.name;
-const details=document.createElement("p");details.textContent="₦"+Number(p.price).toLocaleString("en-NG")+" | Stock: "+p.stock+" | "+(p.active?"Active":"Hidden");
-const strip=document.createElement("div");strip.className="photo-strip";const urls=await loadProductImages(p.id,p.image_url);
-urls.forEach((url,i)=>{const thumb=document.createElement("img");thumb.src=url;thumb.alt="Product photo "+(i+1);thumb.onclick=()=>openImageModal(url,p.name+" — Photo "+(i+1));strip.appendChild(thumb)});
-const toggle=document.createElement("button");toggle.className="dark";toggle.textContent=p.active?"HIDE":"SHOW";toggle.onclick=()=>toggleProduct(p);
-const remove=document.createElement("button");remove.className="danger";remove.textContent="DELETE";remove.onclick=()=>deleteProduct(p);
-card.append(img,name,details,strip,toggle,remove);box.appendChild(card);
-}
-}
-$("productForm").onsubmit=async event=>{
-event.preventDefault();const button=$("saveProductBtn");button.disabled=true;button.textContent="UPLOADING...";
-let uploadedPaths=[];let createdProductId=null;
-try{
-const files=selectedFiles.length?selectedFiles:Array.from($("productImage").files||[]);
-if(!files.length)throw new Error("Choose at least one product picture.");
-const allowed=["image/jpeg","image/png","image/webp"];
-for(const file of files){if(file.size>5*1024*1024)throw new Error(file.name+" is larger than 5MB.");if(!allowed.includes(file.type))throw new Error("Use JPG, PNG or WebP pictures only.");}
-const productName=$("productName").value.trim();
-const price=Number($("productPrice").value),oldPrice=$("productOldPrice").value?Number($("productOldPrice").value):null;
-const {data:productData,error:productError}=await db.from("products").insert({
-name:productName,slug:slugify(productName),category_id:$("productCategory").value,
-description:$("productDescription").value.trim(),price,old_price:oldPrice,
-stock:Number($("productStock").value),image_url:"",active:true,featured:$("featured").checked
-}).select("id").single();
-if(productError)throw productError;createdProductId=productData.id;
-const imageRows=[];
-for(let i=0;i<files.length;i++){
-const file=files[i];message("productMessage","Uploading picture "+(i+1)+" of "+files.length+"...");
-const safeName=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"");
-const path=currentUser.id+"/"+safeName;
-const {error:uploadError}=await db.storage.from("meemaision-products").upload(path,file,{upsert:false});
-if(uploadError)throw uploadError;uploadedPaths.push(path);
-const {data:imageData}=db.storage.from("meemaision-products").getPublicUrl(path);
-imageRows.push({product_id:createdProductId,image_url:imageData.publicUrl,storage_path:path,sort_order:i});
-}
-const {error:galleryError}=await db.from("product_images").insert(imageRows);
-if(galleryError)throw galleryError;
-const {error:updateError}=await db.from("products").update({image_url:imageRows[0].image_url}).eq("id",createdProductId);
-if(updateError)throw updateError;
-$("productForm").reset();selectedFiles=[];$("selectedPreview").innerHTML="";
-message("productMessage","Product and "+files.length+" picture(s) added successfully.");await loadProducts();
-}catch(error){
-message("productMessage","Error: "+error.message+(createdProductId?" Product record may have been created; check Manage Products before trying again.":""));
-}finally{button.disabled=false;button.textContent="ADD PRODUCT"}
+/* PRODUCT VIDEO SELECTION AND PREVIEW */
+
+$("addVideoBtn").onclick=()=>{
+  $("productVideo").click();
 };
-async function toggleProduct(product){const {error}=await db.from("products").update({active:!product.active}).eq("id",product.id);if(error){alert(error.message);return}await loadProducts()}
-async function deleteProduct(product){if(!confirm("Delete "+product.name+" permanently?"))return;const {error}=await db.from("products").delete().eq("id",product.id);if(error){alert(error.message);return}await loadProducts()}
-async function loadOrders(){
-const box=$("ordersList");const {data,error}=await db.from("orders").select("id,order_number,customer_name,total,payment_status,order_status,created_at").order("created_at",{ascending:false}).limit(50);
-if(error){box.textContent="Orders could not be loaded: "+error.message;return}
-box.innerHTML="";if(!data.length){box.textContent="No customer orders yet.";return}
-data.forEach(order=>{const row=document.createElement("div");row.className="status";row.textContent=(order.order_number||order.id)+" | "+(order.customer_name||"Customer")+" | ₦"+Number(order.total).toLocaleString("en-NG")+" | "+order.payment_status+" | "+order.order_status;box.appendChild(row)});
+
+$("productVideo").addEventListener("change",()=>{
+  const file=$("productVideo").files[0];
+
+  if(!file)return;
+
+  const allowed=["video/mp4","video/webm","video/quicktime"];
+
+  if(!allowed.includes(file.type)){
+    alert("Please select an MP4, WebM or MOV video.");
+    $("productVideo").value="";
+    return;
+  }
+
+  if(file.size>50*1024*1024){
+    alert("Video must not be larger than 50MB.");
+    $("productVideo").value="";
+    return;
+  }
+
+  selectedVideo=file;
+
+  if(videoPreviewUrl){
+    URL.revokeObjectURL(videoPreviewUrl);
+  }
+
+  videoPreviewUrl=URL.createObjectURL(file);
+
+  $("videoPreview").src=videoPreviewUrl;
+  $("videoPreview").classList.remove("hidden");
+  $("videoName").textContent="Selected video: "+file.name;
+  $("removeVideoBtn").classList.remove("hidden");
+});
+
+$("removeVideoBtn").onclick=()=>{
+  selectedVideo=null;
+  $("productVideo").value="";
+
+  $("videoPreview").pause();
+  $("videoPreview").removeAttribute("src");
+  $("videoPreview").load();
+  $("videoPreview").classList.add("hidden");
+
+  $("videoName").textContent="";
+  $("removeVideoBtn").classList.add("hidden");
+
+  if(videoPreviewUrl){
+    URL.revokeObjectURL(videoPreviewUrl);
+    videoPreviewUrl=null;
+  }
+};
+
+/* LOAD PRODUCT GALLERY */
+
+async function loadProductImages(productId,fallback){
+  const {data,error}=await db.from("product_images")
+    .select("image_url,sort_order")
+    .eq("product_id",productId)
+    .order("sort_order");
+
+  if(error)return fallback?[fallback]:[];
+
+  const urls=(data||[]).map(x=>x.image_url).filter(Boolean);
+
+  if(!urls.length&&fallback)urls.push(fallback);
+
+  return urls;
 }
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeImageModal()});
+
+async function loadProductVideo(productId){
+  const {data,error}=await db.from("product_videos")
+    .select("video_url")
+    .eq("product_id",productId)
+    .maybeSingle();
+
+  if(error)return null;
+
+  return data?.video_url||null;
+}
+
+/* MANAGE PRODUCTS */
+
+async function loadProducts(){
+  const {data,error}=await db.from("products")
+    .select("id,name,price,stock,image_url,active")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    $("productsList").textContent=error.message;
+    return;
+  }
+
+  currentProducts=data||[];
+
+  const box=$("productsList");
+  box.innerHTML="";
+
+  if(!currentProducts.length){
+    box.textContent="No products added yet.";
+    return;
+  }
+
+  for(const p of currentProducts){
+    const card=document.createElement("div");
+    card.className="product";
+
+    const img=document.createElement("img");
+    img.src=p.image_url||"https://placehold.co/400x300?text=Product";
+    img.alt=p.name;
+    img.onclick=()=>openImageModal(img.src,p.name);
+    img.onerror=()=>img.src="https://placehold.co/400x300?text=Product";
+
+    const name=document.createElement("h3");
+    name.textContent=p.name;
+
+    const details=document.createElement("p");
+    details.textContent="₦"+Number(p.price).toLocaleString("en-NG")+
+      " | Stock: "+p.stock+" | "+(p.active?"Active":"Hidden");
+
+    const strip=document.createElement("div");
+    strip.className="photo-strip";
+
+    const urls=await loadProductImages(p.id,p.image_url);
+
+    urls.forEach((url,i)=>{
+      const thumb=document.createElement("img");
+      thumb.src=url;
+      thumb.alt="Product photo "+(i+1);
+      thumb.onclick=()=>openImageModal(url,p.name+" — Photo "+(i+1));
+      strip.appendChild(thumb);
+    });
+
+    const videoUrl=await loadProductVideo(p.id);
+
+    if(videoUrl){
+      const video=document.createElement("video");
+      video.src=videoUrl;
+      video.controls=true;
+      video.playsInline=true;
+      video.preload="metadata";
+      card.append(img,name,details,strip);
+
+      const videoLabel=document.createElement("p");
+      videoLabel.className="small";
+      videoLabel.textContent="Product video";
+      card.append(videoLabel,video);
+    }else{
+      card.append(img,name,details,strip);
+    }
+
+    const toggle=document.createElement("button");
+    toggle.className="dark";
+    toggle.textContent=p.active?"HIDE":"SHOW";
+    toggle.onclick=()=>toggleProduct(p);
+
+    const remove=document.createElement("button");
+    remove.className="danger";
+    remove.textContent="DELETE";
+    remove.onclick=()=>deleteProduct(p);
+
+    card.append(toggle,remove);
+    box.appendChild(card);
+  }
+}
+
+/* SAVE PRODUCT, PICTURES AND VIDEO */
+
+$("productForm").onsubmit=async event=>{
+  event.preventDefault();
+
+  const button=$("saveProductBtn");
+  button.disabled=true;
+  button.textContent="UPLOADING...";
+
+  let createdProductId=null;
+
+  try{
+    const files=selectedFiles.slice();
+
+    if(!files.length&&!selectedVideo){
+      throw new Error("Choose at least one product picture or video.");
+    }
+
+    const allowedImages=["image/jpeg","image/png","image/webp"];
+
+    for(const file of files){
+      if(file.size>5*1024*1024){
+        throw new Error(file.name+" is larger than 5MB.");
+      }
+
+      if(!allowedImages.includes(file.type)){
+        throw new Error("Use JPG, PNG or WebP pictures only.");
+      }
+    }
+
+    if(selectedVideo){
+      const allowedVideos=["video/mp4","video/webm","video/quicktime"];
+
+      if(!allowedVideos.includes(selectedVideo.type)){
+        throw new Error("Use MP4, WebM or MOV videos only.");
+      }
+
+      if(selectedVideo.size>50*1024*1024){
+        throw new Error("Video must not be larger than 50MB.");
+      }
+    }
+
+    const productName=$("productName").value.trim();
+
+    const price=Number($("productPrice").value);
+    const oldPrice=$("productOldPrice").value?
+      Number($("productOldPrice").value):null;
+
+    const {data:productData,error:productError}=await db.from("products")
+      .insert({
+        name:productName,
+        slug:slugify(productName),
+        category_id:$("productCategory").value,
+        description:$("productDescription").value.trim(),
+        price,
+        old_price:oldPrice,
+        stock:Number($("productStock").value),
+        image_url:"",
+        active:true,
+        featured:$("featured").checked
+      })
+      .select("id")
+      .single();
+
+    if(productError)throw productError;
+
+    createdProductId=productData.id;
+
+    /* UPLOAD PICTURES */
+
+    const imageRows=[];
+
+    for(let i=0;i<files.length;i++){
+      const file=files[i];
+
+      message("productMessage",
+        "Uploading picture "+(i+1)+" of "+files.length+"...");
+
+      const safeName=crypto.randomUUID()+"-"+
+        file.name.replace(/[^a-zA-Z0-9._-]/g,"");
+
+      const path=currentUser.id+"/"+safeName;
+
+      const {error:uploadError}=await db.storage
+        .from("meemaision-products")
+        .upload(path,file,{upsert:false});
+
+      if(uploadError)throw uploadError;
+
+      const {data:imageData}=db.storage
+        .from("meemaision-products")
+        .getPublicUrl(path);
+
+      imageRows.push({
+        product_id:createdProductId,
+        image_url:imageData.publicUrl,
+        storage_path:path,
+        sort_order:i
+      });
+    }
+
+    if(imageRows.length){
+      const {error:galleryError}=await db.from("product_images")
+        .insert(imageRows);
+
+      if(galleryError)throw galleryError;
+
+      const {error:updateError}=await db.from("products")
+        .update({image_url:imageRows[0].image_url})
+        .eq("id",createdProductId);
+
+      if(updateError)throw updateError;
+    }
+
+    /* UPLOAD OPTIONAL VIDEO */
+
+    if(selectedVideo){
+      message("productMessage","Uploading product video...");
+
+      const safeVideoName=crypto.randomUUID()+"-"+
+        selectedVideo.name.replace(/[^a-zA-Z0-9._-]/g,"");
+
+      const videoPath=currentUser.id+"/"+safeVideoName;
+
+      const {error:videoUploadError}=await db.storage
+        .from("meemaision-product-videos")
+        .upload(videoPath,selectedVideo,{upsert:false});
+
+      if(videoUploadError)throw videoUploadError;
+
+      const {data:videoData}=db.storage
+        .from("meemaision-product-videos")
+        .getPublicUrl(videoPath);
+
+      const {error:videoRecordError}=await db.from("product_videos")
+        .insert({
+          product_id:createdProductId,
+          video_url:videoData.publicUrl,
+          storage_path:videoPath
+        });
+
+      if(videoRecordError)throw videoRecordError;
+    }
+
+    /* RESET FORM */
+
+    $("productForm").reset();
+
+    selectedFiles.forEach(()=>{});
+    selectedFiles=[];
+    $("selectedPreview").innerHTML="";
+
+    $("removeVideoBtn").click();
+
+    const result=[];
+    if(files.length)result.push(files.length+" picture(s)");
+    if(selectedVideo)result.push("video");
+
+    message("productMessage",
+      "Product added successfully with "+result.join(" and ")+"."
+    );
+
+    await loadProducts();
+
+  }catch(error){
+    message("productMessage",
+      "Error: "+error.message+
+      (createdProductId?
+      " A product record may have been created. Check Manage Products before trying again.":"")
+    );
+
+  }finally{
+    button.disabled=false;
+    button.textContent="ADD PRODUCT";
+  }
+};
+
+async function toggleProduct(product){
+  const {error}=await db.from("products")
+    .update({active:!product.active})
+    .eq("id",product.id);
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  await loadProducts();
+}
+
+async function deleteProduct(product){
+  if(!confirm("Delete "+product.name+" permanently?"))return;
+
+  const {error}=await db.from("products")
+    .delete()
+    .eq("id",product.id);
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  await loadProducts();
+}
+
+/* CUSTOMER ORDERS */
+
+async function loadOrders(){
+  const box=$("ordersList");
+
+  const {data,error}=await db.from("orders")
+    .select("id,order_number,customer_name,total,payment_status,order_status,created_at")
+    .order("created_at",{ascending:false})
+    .limit(50);
+
+  if(error){
+    box.textContent="Orders could not be loaded: "+error.message;
+    return;
+  }
+
+  box.innerHTML="";
+
+  if(!data||!data.length){
+    box.textContent="No customer orders yet.";
+    return;
+  }
+
+  data.forEach(order=>{
+    const row=document.createElement("div");
+    row.className="status";
+
+    row.textContent=(order.order_number||order.id)+
+      " | "+(order.customer_name||"Customer")+
+      " | ₦"+Number(order.total).toLocaleString("en-NG")+
+      " | "+order.payment_status+
+      " | "+order.order_status;
+
+    box.appendChild(row);
+  });
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeImageModal();
+});
+
 checkAdmin();
 </script>
 </body>
-  </html>
+</html>
