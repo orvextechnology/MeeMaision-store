@@ -73,9 +73,10 @@ label{font-size:13px;font-weight:bold}
 <div><label>Old Price (₦) — Optional</label><input id="productOldPrice" type="number" min="0" step="0.01"></div>
 <div><label>Stock Quantity</label><input id="productStock" type="number" min="0" required value="1"></div>
 </div>
-<label>Product Pictures (Select multiple)</label>
-<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
-<p class="small">You can select several JPG, PNG or WebP pictures. Maximum 5MB per picture.</p>
+<label>Product Pictures</label>
+<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" style="display:none">
+<button type="button" class="dark" id="addPictureBtn">+ ADD PICTURE</button>
+<p class="small">Select pictures one at a time. Tap Add Picture again to add more. Maximum 5MB per picture.</p>
 <div id="selectedPreview"></div>
 <label><input id="featured" type="checkbox" style="width:auto;margin:0 6px 0 0"> Featured Product</label><br><br>
 <button class="gold" type="submit" id="saveProductBtn">ADD PRODUCT</button>
@@ -125,7 +126,68 @@ const {error}=await db.from("categories").insert({name,slug:slugify(name),active
 $("categoryName").value="";message("categoryMessage","Category added successfully.");await loadCategories()};
 function openImageModal(url,caption){$("modalImage").src=url;$("modalCaption").textContent=caption||"";$("imageModal").style.display="flex"}
 function closeImageModal(){$("imageModal").style.display="none";$("modalImage").src=""}
+$("addPictureBtn").onclick=()=>{
+$("productImage").click();
+};
+
 $("productImage").addEventListener("change",()=>{
+const file=$("productImage").files[0];
+
+if(!file)return;
+
+const allowed=["image/jpeg","image/png","image/webp"];
+
+if(!allowed.includes(file.type)){
+alert("Please select a JPG, PNG or WebP picture.");
+$("productImage").value="";
+return;
+}
+
+if(file.size>5*1024*1024){
+alert("Picture must not be larger than 5MB.");
+$("productImage").value="";
+return;
+}
+
+selectedFiles.push(file);
+$("productImage").value="";
+
+renderSelectedPictures();
+});
+
+function renderSelectedPictures(){
+const box=$("selectedPreview");
+box.innerHTML="";
+
+selectedFiles.forEach((file,index)=>{
+const tile=document.createElement("div");
+tile.className="preview-tile";
+
+const img=document.createElement("img");
+const url=URL.createObjectURL(file);
+
+img.src=url;
+img.alt=file.name;
+img.onclick=()=>openImageModal(url,file.name);
+
+const label=document.createElement("span");
+label.textContent=(index+1)+". "+file.name;
+
+const remove=document.createElement("button");
+remove.type="button";
+remove.textContent="×";
+remove.title="Remove picture";
+
+remove.onclick=()=>{
+URL.revokeObjectURL(url);
+selectedFiles.splice(index,1);
+renderSelectedPictures();
+};
+
+tile.append(img,label,remove);
+box.appendChild(tile);
+});
+                                 }
 selectedFiles=Array.from($("productImage").files||[]);const box=$("selectedPreview");box.innerHTML="";
 if(!selectedFiles.length)return;
 selectedFiles.forEach((file,index)=>{
