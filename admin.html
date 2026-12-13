@@ -150,30 +150,7 @@ $("addPictureBtn").onclick=()=>{
 $("productImage").click();
 };
 
-$("productImage").addEventListener("change",()=>{
-const file=$("productImage").files[0];
 
-if(!file)return;
-
-const allowed=["image/jpeg","image/png","image/webp"];
-
-if(!allowed.includes(file.type)){
-alert("Please select a JPG, PNG or WebP picture.");
-$("productImage").value="";
-return;
-}
-
-if(file.size>5*1024*1024){
-alert("Picture must not be larger than 5MB.");
-$("productImage").value="";
-return;
-}
-
-selectedFiles.push(file);
-$("productImage").value="";
-
-renderSelectedPictures();
-});
 
 
 $("addPictureBtn").onclick=()=>{
