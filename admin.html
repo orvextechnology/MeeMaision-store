@@ -92,7 +92,6 @@ label{font-size:13px;font-weight:bold}
 
 <div class="panel">
 <h2>Add Product</h2>
-
 <form id="productForm">
 
 <label>Product Name</label>
@@ -123,20 +122,16 @@ label{font-size:13px;font-weight:bold}
 
 <label>Product Pictures</label>
 <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
-
 <button type="button" class="dark" id="addPictureBtn">+ ADD PICTURE</button>
 <p class="small">Select pictures one at a time. Tap Add Picture again to add more. Maximum 5MB per picture.</p>
-
 <div id="selectedPreview"></div>
 
 <hr>
 
 <label>Product Video (Optional)</label>
 <input id="productVideo" type="file" accept="video/mp4,video/webm,video/quicktime" style="display:none">
-
 <button type="button" class="dark" id="addVideoBtn">+ ADD PRODUCT VIDEO</button>
 <button type="button" class="danger hidden" id="removeVideoBtn">REMOVE VIDEO</button>
-
 <p class="small">Upload one MP4, WebM or MOV video. Maximum 50MB.</p>
 <div id="videoName" class="small"></div>
 <video id="videoPreview" class="hidden" controls playsinline></video>
@@ -149,10 +144,8 @@ Featured Product
 </label>
 
 <br><br>
-
 <button class="gold" type="submit" id="saveProductBtn">ADD PRODUCT</button>
 <div id="productMessage" class="small"></div>
-
 </form>
 </div>
 
@@ -197,19 +190,20 @@ let selectedFiles=[];
 let selectedVideo=null;
 let videoPreviewUrl=null;
 
-function message(id,text){
-  $(id).textContent=text;
-}
-
+/* PHONE-COMPATIBLE UNIQUE FILE ID */
 function makeId(){
   return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);
+}
+
+function message(id,text){
+  $(id).textContent=text;
 }
 
 function slugify(value){
   return value.toLowerCase().trim()
     .replace(/[^a-z0-9]+/g,"-")
-    .replace(/^-|-$/g,"")+"-"+Date.now().toString().slice(-5);
-  }
+    .replace(/^-|-$/g,"")+"-"+makeId();
+}
 
 async function checkAdmin(){
   const {data:{session}}=await db.auth.getSession();
@@ -235,7 +229,6 @@ async function checkAdmin(){
 
   $("loginPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-
   $("welcome").textContent="Welcome, "+(profile.full_name||currentUser.email);
   message("adminMessage","Administrator access verified.");
 
@@ -270,17 +263,12 @@ $("logoutBtn").onclick=async()=>{
 };
 
 async function loadAll(){
-  await Promise.all([
-    loadCategories(),
-    loadProducts(),
-    loadOrders()
-  ]);
+  await Promise.all([loadCategories(),loadProducts(),loadOrders()]);
 }
 
 async function loadCategories(){
   const {data,error}=await db.from("categories")
-    .select("id,name,active")
-    .order("name");
+    .select("id,name,active").order("name");
 
   if(error){
     message("adminMessage","Category loading failed: "+error.message);
@@ -326,9 +314,7 @@ $("addCategoryBtn").onclick=async()=>{
   message("categoryMessage","Saving category...");
 
   const {error}=await db.from("categories").insert({
-    name,
-    slug:slugify(name),
-    active:true
+    name,slug:slugify(name),active:true
   });
 
   if(error){
@@ -352,7 +338,7 @@ function closeImageModal(){
   $("modalImage").src="";
 }
 
-/* MULTIPLE PRODUCT PICTURES */
+/* MULTIPLE PICTURES */
 
 $("addPictureBtn").onclick=()=>{
   $("productImage").click();
@@ -390,7 +376,6 @@ function renderSelectedPictures(){
 
     const img=document.createElement("img");
     const url=URL.createObjectURL(file);
-
     img.src=url;
     img.alt=file.name;
     img.onclick=()=>openImageModal(url,file.name);
@@ -414,7 +399,7 @@ function renderSelectedPictures(){
   });
 }
 
-/* PRODUCT VIDEO SELECTION AND PREVIEW */
+/* VIDEO UPLOAD AND PREVIEW */
 
 $("addVideoBtn").onclick=()=>{
   $("productVideo").click();
@@ -422,7 +407,6 @@ $("addVideoBtn").onclick=()=>{
 
 $("productVideo").addEventListener("change",()=>{
   const file=$("productVideo").files[0];
-
   if(!file)return;
 
   const allowed=["video/mp4","video/webm","video/quicktime"];
@@ -446,7 +430,6 @@ $("productVideo").addEventListener("change",()=>{
   }
 
   videoPreviewUrl=URL.createObjectURL(file);
-
   $("videoPreview").src=videoPreviewUrl;
   $("videoPreview").classList.remove("hidden");
   $("videoName").textContent="Selected video: "+file.name;
@@ -456,12 +439,10 @@ $("productVideo").addEventListener("change",()=>{
 $("removeVideoBtn").onclick=()=>{
   selectedVideo=null;
   $("productVideo").value="";
-
   $("videoPreview").pause();
   $("videoPreview").removeAttribute("src");
   $("videoPreview").load();
   $("videoPreview").classList.add("hidden");
-
   $("videoName").textContent="";
   $("removeVideoBtn").classList.add("hidden");
 
@@ -482,9 +463,7 @@ async function loadProductImages(productId,fallback){
   if(error)return fallback?[fallback]:[];
 
   const urls=(data||[]).map(x=>x.image_url).filter(Boolean);
-
   if(!urls.length&&fallback)urls.push(fallback);
-
   return urls;
 }
 
@@ -495,7 +474,6 @@ async function loadProductVideo(productId){
     .maybeSingle();
 
   if(error)return null;
-
   return data?.video_url||null;
 }
 
@@ -512,7 +490,6 @@ async function loadProducts(){
   }
 
   currentProducts=data||[];
-
   const box=$("productsList");
   box.innerHTML="";
 
@@ -553,20 +530,20 @@ async function loadProducts(){
 
     const videoUrl=await loadProductVideo(p.id);
 
+    card.append(img,name,details,strip);
+
     if(videoUrl){
+      const videoLabel=document.createElement("p");
+      videoLabel.className="small";
+      videoLabel.textContent="Product video";
+
       const video=document.createElement("video");
       video.src=videoUrl;
       video.controls=true;
       video.playsInline=true;
       video.preload="metadata";
-      card.append(img,name,details,strip);
 
-      const videoLabel=document.createElement("p");
-      videoLabel.className="small";
-      videoLabel.textContent="Product video";
       card.append(videoLabel,video);
-    }else{
-      card.append(img,name,details,strip);
     }
 
     const toggle=document.createElement("button");
@@ -594,6 +571,8 @@ $("productForm").onsubmit=async event=>{
   button.textContent="UPLOADING...";
 
   let createdProductId=null;
+  const hadVideo=!!selectedVideo;
+  const pictureCount=selectedFiles.length;
 
   try{
     const files=selectedFiles.slice();
@@ -627,7 +606,6 @@ $("productForm").onsubmit=async event=>{
     }
 
     const productName=$("productName").value.trim();
-
     const price=Number($("productPrice").value);
     const oldPrice=$("productOldPrice").value?
       Number($("productOldPrice").value):null;
@@ -649,7 +627,6 @@ $("productForm").onsubmit=async event=>{
       .single();
 
     if(productError)throw productError;
-
     createdProductId=productData.id;
 
     /* UPLOAD PICTURES */
@@ -659,10 +636,9 @@ $("productForm").onsubmit=async event=>{
     for(let i=0;i<files.length;i++){
       const file=files[i];
 
-      message("productMessage",
-        "Uploading picture "+(i+1)+" of "+files.length+"...");
+      message("productMessage","Uploading picture "+(i+1)+" of "+files.length+"...");
 
-      const safeName=crypto.randomUUID()+"-"+
+      const safeName=makeId()+"-"+
         file.name.replace(/[^a-zA-Z0-9._-]/g,"");
 
       const path=currentUser.id+"/"+safeName;
@@ -703,7 +679,7 @@ $("productForm").onsubmit=async event=>{
     if(selectedVideo){
       message("productMessage","Uploading product video...");
 
-      const safeVideoName=crypto.randomUUID()+"-"+
+      const safeVideoName=makeId()+"-"+
         selectedVideo.name.replace(/[^a-zA-Z0-9._-]/g,"");
 
       const videoPath=currentUser.id+"/"+safeVideoName;
@@ -731,16 +707,13 @@ $("productForm").onsubmit=async event=>{
     /* RESET FORM */
 
     $("productForm").reset();
-
-    selectedFiles.forEach(()=>{});
     selectedFiles=[];
     $("selectedPreview").innerHTML="";
-
     $("removeVideoBtn").click();
 
-    const result=[];
-    if(files.length)result.push(files.length+" picture(s)");
-    if(selectedVideo)result.push("video");
+    let result=[];
+    if(pictureCount)result.push(pictureCount+" picture(s)");
+    if(hadVideo)result.push("video");
 
     message("productMessage",
       "Product added successfully with "+result.join(" and ")+"."
@@ -750,7 +723,7 @@ $("productForm").onsubmit=async event=>{
 
   }catch(error){
     message("productMessage",
-      "Error: "+error.message+
+      "Error: "+(error.message||"Something went wrong.")+
       (createdProductId?
       " A product record may have been created. Check Manage Products before trying again.":"")
     );
